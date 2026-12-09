@@ -8,7 +8,11 @@
 // ============================================================
 
 function slugFromPath(pathname) {
-  var parts = String(pathname || "").split("/").filter(function (p) { return p.length > 0; });
+  var parts = String(pathname || "")
+    .split("/")
+    .filter(function (p) {
+      return p.length > 0;
+    });
   return parts.length ? parts[0] : "";
 }
 
@@ -18,7 +22,10 @@ function render(data) {
   var server = null;
   var index = -1;
   servers.forEach(function (s, i) {
-    if (s.id === slug) { server = s; index = i; }
+    if (s.id === slug) {
+      server = s;
+      index = i;
+    }
   });
   if (!server) {
     var err = document.getElementById("fetchError");

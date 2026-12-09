@@ -1,6 +1,6 @@
 // 🖥️ サーバーステータス service worker：殻（HTML/CSS/JS/アイコン）だけをキャッシュする
 // 🌐 status.json は常にネットワークから取りに行く（古い状況を見せないため）
-const CACHE = "sabasute-v10";
+const CACHE = "sabasute-v11";
 const CORE = [
   "/",
   "/index.html",
@@ -18,20 +18,24 @@ const CORE = [
   "/yanagi/",
   "/manifest.webmanifest",
   "/icons/icon-192.png",
-  "/icons/icon-512.png",
+  "/icons/icon-512.png"
 ];
 
 // 📦 インストール時に殻だけをキャッシュする
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(CORE))
+      .then(() => self.skipWaiting())
   );
 });
 
 // 🧹 古いキャッシュを削除して有効化する
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys()
+    caches
+      .keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );

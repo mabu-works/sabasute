@@ -1,199 +1,229 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>安全の仕組み | サーバーステータス</title>
-<meta name="description" content="Botを止めないための安全の仕組みを紹介するページです。接続の制限・自動復旧・監視・バックアップの4つの層で、サーバーとBotを守っています。">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#060a13">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
-<script>
-try {
-  var savedTheme = localStorage.getItem("sabasute-theme");
-  if (savedTheme === "light" || savedTheme === "dark") {
-    document.documentElement.setAttribute("data-theme", savedTheme);
-  }
-} catch (e) { /* テーマ保存が使えない環境ではダークを既定にする */ }
-</script>
-<link rel="stylesheet" href="/style.css">
-</head>
-<body class="page-safety">
-<a class="skip-link" href="#main">本文へスキップ</a>
-<header class="topbar">
-  <div class="container topbar-inner">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>サーバーステータス</a>
-    <nav class="main-nav" aria-label="メインナビゲーション">
-      <ul>
-        <li><a href="/minase/">minase</a></li>
-        <li><a href="/mabu/">mabu</a></li>
-        <li><a href="/yanagi/">yanagi</a></li>
-        <li><a href="/web/">Web</a></li>
-        <li><a href="/safety/" aria-current="page">安全の仕組み</a></li>
-        <li><a href="/about/">このページについて</a></li>
-      </ul>
-    </nav>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-  </div>
-</header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>安全の仕組み | サーバーステータス</title>
+    <meta
+      name="description"
+      content="Botを止めないための安全の仕組みを紹介するページです。接続の制限・自動復旧・監視・バックアップの4つの層で、サーバーとBotを守っています。"
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#060a13" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem("sabasute-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (e) {
+        /* テーマ保存が使えない環境ではダークを既定にする */
+      }
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="page-safety">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>サーバーステータス</a>
+        <nav class="main-nav" aria-label="メインナビゲーション">
+          <ul>
+            <li><a href="/minase/">minase</a></li>
+            <li><a href="/mabu/">mabu</a></li>
+            <li><a href="/yanagi/">yanagi</a></li>
+            <li><a href="/web/">Web</a></li>
+            <li><a href="/safety/" aria-current="page">安全の仕組み</a></li>
+            <li><a href="/about/">このページについて</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
+      </div>
+    </header>
 
-<div class="container">
-  <header class="page-header">
-    <p class="eyebrow">SAFETY</p>
-    <h1 class="page-title">安全の仕組み</h1>
-    <p class="lead">Bot が止まる原因は、大きく分けて「入れないはずのものが入る」「プロセスが落ちる」「落ちたことに気づけない」「戻す手段がない」の4つです。このページでは、その一つひとつに対して何をしているかを、4つの層に分けて紹介します。</p>
-  </header>
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow">SAFETY</p>
+        <h1 class="page-title">安全の仕組み</h1>
+        <p class="lead">
+          Bot
+          が止まる原因は、大きく分けて「入れないはずのものが入る」「プロセスが落ちる」「落ちたことに気づけない」「戻す手段がない」の4つです。このページでは、その一つひとつに対して何をしているかを、4つの層に分けて紹介します。
+        </p>
+      </header>
 
-  <main id="main">
-    <div class="layer-list">
+      <main id="main">
+        <div class="layer-list">
+          <section class="layer" aria-labelledby="layer-access">
+            <div class="layer-head">
+              <span class="layer-num" aria-hidden="true">1</span>
+              <h2 id="layer-access">接続の制限</h2>
+              <span class="layer-tag">入れる人を、最初から絞る</span>
+            </div>
+            <p class="layer-lead">
+              サーバーへの入口そのものを狭くしています。外から直接たどり着ける経路をなくし、許可された経路と鍵を持つ人だけが入れる構成です。
+            </p>
+            <ul class="layer-points">
+              <li>
+                <strong>専用ネットワーク経由だけ</strong>
+                <span>サーバーへの接続は、暗号化された専用ネットワーク（Tailscale）経由だけに限定しています。</span>
+              </li>
+              <li>
+                <strong>公開インターネットからの SSH は遮断</strong>
+                <span>インターネット側から直接 SSH で入る経路はありません。</span>
+              </li>
+              <li>
+                <strong>ログインは鍵認証のみ</strong>
+                <span>パスワードでは入れません。登録した鍵を持つ端末だけがログインできます。</span>
+              </li>
+              <li>
+                <strong>クラウド側でも二重に制限</strong>
+                <span>クラウド側のファイアウォールでも、専用ネットワーク用の通信だけを許可しています。</span>
+              </li>
+            </ul>
+          </section>
 
-      <section class="layer" aria-labelledby="layer-access">
-        <div class="layer-head">
-          <span class="layer-num" aria-hidden="true">1</span>
-          <h2 id="layer-access">接続の制限</h2>
-          <span class="layer-tag">入れる人を、最初から絞る</span>
+          <section class="layer" aria-labelledby="layer-recovery">
+            <div class="layer-head">
+              <span class="layer-num" aria-hidden="true">2</span>
+              <h2 id="layer-recovery">自動復旧</h2>
+              <span class="layer-tag">落ちたら、人が見る前に戻す</span>
+            </div>
+            <p class="layer-lead">
+              プロセスが止まること自体は避けられません。そこで、止まったら自動で立て直す仕組みをサーバーの内側に置いています。
+            </p>
+            <ul class="layer-points">
+              <li>
+                <strong>5分ごとの見守り（server-guard）</strong>
+                <span>サーバー内の見守り役が5分ごとにプロセスを確認し、止まっていたら自動で再起動します。</span>
+              </li>
+              <li>
+                <strong>Bot 自身の接続の見張り</strong>
+                <span>Bot 側にも見張りがあり、Discord から切れたら自動で立て直します。</span>
+              </li>
+              <li>
+                <strong>ログの自動切り詰め</strong>
+                <span>大きくなりすぎたログは自動で切り詰め、ディスクを圧迫して止まる事態を防ぎます。</span>
+              </li>
+              <li>
+                <strong>再起動後の自動起動</strong>
+                <span>サーバーが再起動しても、Bot は自動で起動します。手作業での起こし直しは要りません。</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="layer" aria-labelledby="layer-monitoring">
+            <div class="layer-head">
+              <span class="layer-num" aria-hidden="true">3</span>
+              <h2 id="layer-monitoring">監視</h2>
+              <span class="layer-tag">異常は、外側からも見つける</span>
+            </div>
+            <p class="layer-lead">
+              自動復旧でも戻らない異常は、サーバーの外側からの確認で拾います。このステータスページも、その確認結果の一部を公開しているものです。
+            </p>
+            <ul class="layer-points">
+              <li>
+                <strong>10分ごとの外側チェック</strong>
+                <span>10分ごとに外側から全サーバーの状態を確認し、結果を運用側へ自動で知らせています。</span>
+              </li>
+              <li>
+                <strong>30分ごとの詳細チェック</strong>
+                <span>ディスク・メモリ・プロセス・応答時間（Ping）など、細かい状態まで確認します。</span>
+              </li>
+              <li>
+                <strong>異常時はすぐ通知</strong>
+                <span>異常があれば、運用側の Discord と Slack にすぐ通知されます。</span>
+              </li>
+              <li>
+                <strong>状況はこのページでも公開</strong>
+                <span>確認した状況の一部は、このステータスページで誰でも見られる形で公開しています。</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="layer" aria-labelledby="layer-backup">
+            <div class="layer-head">
+              <span class="layer-num" aria-hidden="true">4</span>
+              <h2 id="layer-backup">バックアップと復旧</h2>
+              <span class="layer-tag">失われても、同じ形に戻せる</span>
+            </div>
+            <p class="layer-lead">
+              最悪の場合は、サーバーそのものを失うことです。データと手順をサーバーの外に残しておき、同じ構成で作り直せる状態を保っています。
+            </p>
+            <ul class="layer-points">
+              <li>
+                <strong>データはサーバーの外にも保管</strong>
+                <span>Bot のデータと復旧手順は、サーバーの外にもバックアップしています。</span>
+              </li>
+              <li>
+                <strong>再構築の手順を用意</strong>
+                <span>サーバーが失われても、同じ構成で再構築できる手順を整えています。</span>
+              </li>
+              <li>
+                <strong>実際にやり切った実績</strong>
+                <span>2026年11月20日には、実際に3台すべてのサーバーを再構築して復旧しました。</span>
+              </li>
+            </ul>
+          </section>
         </div>
-        <p class="layer-lead">サーバーへの入口そのものを狭くしています。外から直接たどり着ける経路をなくし、許可された経路と鍵を持つ人だけが入れる構成です。</p>
-        <ul class="layer-points">
-          <li>
-            <strong>専用ネットワーク経由だけ</strong>
-            <span>サーバーへの接続は、暗号化された専用ネットワーク（Tailscale）経由だけに限定しています。</span>
-          </li>
-          <li>
-            <strong>公開インターネットからの SSH は遮断</strong>
-            <span>インターネット側から直接 SSH で入る経路はありません。</span>
-          </li>
-          <li>
-            <strong>ログインは鍵認証のみ</strong>
-            <span>パスワードでは入れません。登録した鍵を持つ端末だけがログインできます。</span>
-          </li>
-          <li>
-            <strong>クラウド側でも二重に制限</strong>
-            <span>クラウド側のファイアウォールでも、専用ネットワーク用の通信だけを許可しています。</span>
-          </li>
-        </ul>
-      </section>
 
-      <section class="layer" aria-labelledby="layer-recovery">
-        <div class="layer-head">
-          <span class="layer-num" aria-hidden="true">2</span>
-          <h2 id="layer-recovery">自動復旧</h2>
-          <span class="layer-tag">落ちたら、人が見る前に戻す</span>
-        </div>
-        <p class="layer-lead">プロセスが止まること自体は避けられません。そこで、止まったら自動で立て直す仕組みをサーバーの内側に置いています。</p>
-        <ul class="layer-points">
-          <li>
-            <strong>5分ごとの見守り（server-guard）</strong>
-            <span>サーバー内の見守り役が5分ごとにプロセスを確認し、止まっていたら自動で再起動します。</span>
-          </li>
-          <li>
-            <strong>Bot 自身の接続の見張り</strong>
-            <span>Bot 側にも見張りがあり、Discord から切れたら自動で立て直します。</span>
-          </li>
-          <li>
-            <strong>ログの自動切り詰め</strong>
-            <span>大きくなりすぎたログは自動で切り詰め、ディスクを圧迫して止まる事態を防ぎます。</span>
-          </li>
-          <li>
-            <strong>再起動後の自動起動</strong>
-            <span>サーバーが再起動しても、Bot は自動で起動します。手作業での起こし直しは要りません。</span>
-          </li>
-        </ul>
-      </section>
+        <section class="flow" aria-labelledby="flow-title">
+          <h2 id="flow-title">異常が起きたときの流れ</h2>
+          <p class="flow-lead">4つの層は、この順番で働きます。</p>
+          <ol class="flow-steps">
+            <li>
+              <strong>1. 止まる</strong>
+              <span>Bot やプロセスが停止する</span>
+            </li>
+            <li>
+              <strong>2. 自動で戻す</strong>
+              <span>見守り役と Bot 自身の見張りが再起動する</span>
+            </li>
+            <li>
+              <strong>3. 気づいて知らせる</strong>
+              <span>戻らない異常は外側の監視が拾い、Discord と Slack へ通知する</span>
+            </li>
+            <li>
+              <strong>4. 作り直す</strong>
+              <span>サーバー自体が失われたら、バックアップと手順で同じ構成を再構築する</span>
+            </li>
+          </ol>
+        </section>
 
-      <section class="layer" aria-labelledby="layer-monitoring">
-        <div class="layer-head">
-          <span class="layer-num" aria-hidden="true">3</span>
-          <h2 id="layer-monitoring">監視</h2>
-          <span class="layer-tag">異常は、外側からも見つける</span>
-        </div>
-        <p class="layer-lead">自動復旧でも戻らない異常は、サーバーの外側からの確認で拾います。このステータスページも、その確認結果の一部を公開しているものです。</p>
-        <ul class="layer-points">
-          <li>
-            <strong>10分ごとの外側チェック</strong>
-            <span>10分ごとに外側から全サーバーの状態を確認し、結果を運用側へ自動で知らせています。</span>
-          </li>
-          <li>
-            <strong>30分ごとの詳細チェック</strong>
-            <span>ディスク・メモリ・プロセス・応答時間（Ping）など、細かい状態まで確認します。</span>
-          </li>
-          <li>
-            <strong>異常時はすぐ通知</strong>
-            <span>異常があれば、運用側の Discord と Slack にすぐ通知されます。</span>
-          </li>
-          <li>
-            <strong>状況はこのページでも公開</strong>
-            <span>確認した状況の一部は、このステータスページで誰でも見られる形で公開しています。</span>
-          </li>
-        </ul>
-      </section>
-
-      <section class="layer" aria-labelledby="layer-backup">
-        <div class="layer-head">
-          <span class="layer-num" aria-hidden="true">4</span>
-          <h2 id="layer-backup">バックアップと復旧</h2>
-          <span class="layer-tag">失われても、同じ形に戻せる</span>
-        </div>
-        <p class="layer-lead">最悪の場合は、サーバーそのものを失うことです。データと手順をサーバーの外に残しておき、同じ構成で作り直せる状態を保っています。</p>
-        <ul class="layer-points">
-          <li>
-            <strong>データはサーバーの外にも保管</strong>
-            <span>Bot のデータと復旧手順は、サーバーの外にもバックアップしています。</span>
-          </li>
-          <li>
-            <strong>再構築の手順を用意</strong>
-            <span>サーバーが失われても、同じ構成で再構築できる手順を整えています。</span>
-          </li>
-          <li>
-            <strong>実際にやり切った実績</strong>
-            <span>2026年11月20日には、実際に3台すべてのサーバーを再構築して復旧しました。</span>
-          </li>
-        </ul>
-      </section>
+        <nav class="pager" aria-label="ページ間の移動">
+          <a href="/web/">← Webサービス</a>
+          <a href="/">一覧へ戻る</a>
+          <a href="/about/">このページについて →</a>
+        </nav>
+      </main>
     </div>
 
-    <section class="flow" aria-labelledby="flow-title">
-      <h2 id="flow-title">異常が起きたときの流れ</h2>
-      <p class="flow-lead">4つの層は、この順番で働きます。</p>
-      <ol class="flow-steps">
-        <li>
-          <strong>1. 止まる</strong>
-          <span>Bot やプロセスが停止する</span>
-        </li>
-        <li>
-          <strong>2. 自動で戻す</strong>
-          <span>見守り役と Bot 自身の見張りが再起動する</span>
-        </li>
-        <li>
-          <strong>3. 気づいて知らせる</strong>
-          <span>戻らない異常は外側の監視が拾い、Discord と Slack へ通知する</span>
-        </li>
-        <li>
-          <strong>4. 作り直す</strong>
-          <span>サーバー自体が失われたら、バックアップと手順で同じ構成を再構築する</span>
-        </li>
-      </ol>
-    </section>
-
-    <nav class="pager" aria-label="ページ間の移動">
-      <a href="/web/">← Webサービス</a>
-      <a href="/">一覧へ戻る</a>
-      <a href="/about/">このページについて →</a>
-    </nav>
-  </main>
-</div>
-
-<footer class="site-footer container">
-  <p class="footer-brand"><span class="brand-mark" aria-hidden="true"></span>サーバーステータス</p>
-  <p class="footer-desc">まぶ鯖 Bot群の稼働状況</p>
-  <nav class="footer-nav" aria-label="フッターナビゲーション">
-    <a href="/">トップ</a>
-    <a href="/web/">Webサービス</a>
-    <a href="/safety/">安全の仕組み</a>
-    <a href="/about/">このページについて</a>
-  </nav>
-</footer>
-<script src="/common.js"></script>
-<script>initTheme(); registerServiceWorker();</script>
-</body>
+    <footer class="site-footer container">
+      <p class="footer-brand"><span class="brand-mark" aria-hidden="true"></span>サーバーステータス</p>
+      <p class="footer-desc">まぶ鯖 Bot群の稼働状況</p>
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="/">トップ</a>
+        <a href="/web/">Webサービス</a>
+        <a href="/safety/">安全の仕組み</a>
+        <a href="/about/">このページについて</a>
+      </nav>
+    </footer>
+    <script src="/common.js"></script>
+    <script>
+      initTheme();
+      registerServiceWorker();
+    </script>
+  </body>
 </html>

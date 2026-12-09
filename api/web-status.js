@@ -16,7 +16,9 @@ var TIMEOUT_MS = 6000;
 async function check(site) {
   var started = Date.now();
   var controller = new AbortController();
-  var timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
+  var timer = setTimeout(function () {
+    controller.abort();
+  }, TIMEOUT_MS);
   try {
     var res = await fetch(site.url, {
       signal: controller.signal,
@@ -24,7 +26,11 @@ async function check(site) {
       headers: { "User-Agent": "sabasute-web-status/1.0" }
     });
     // 本文の内容は見ない。読み切ることで応答時間を実測に近づける
-    try { await res.text(); } catch (e) { /* 読み切り失敗でも応答コードは使える */ }
+    try {
+      await res.text();
+    } catch (e) {
+      /* 読み切り失敗でも応答コードは使える */
+    }
     return {
       name: site.name,
       url: site.url,

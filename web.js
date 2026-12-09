@@ -14,8 +14,7 @@ function webChip(svc) {
   chip.rel = "noopener";
   chip.appendChild(el("span", "dot dot-small " + meta.dot));
   chip.appendChild(el("span", "chip-name", svc.name));
-  chip.appendChild(el("span", "chip-ms",
-    typeof svc.responseMs === "number" ? svc.responseMs + "ms" : meta.label));
+  chip.appendChild(el("span", "chip-ms", typeof svc.responseMs === "number" ? svc.responseMs + "ms" : meta.label));
   return chip;
 }
 
@@ -34,7 +33,9 @@ function renderWeb(items, checkedAt) {
     var box = el("section", "web-group");
     box.appendChild(el("h2", "web-group-title", group.label));
     var list = el("div", "chip-list");
-    group.items.forEach(function (svc) { list.appendChild(webChip(svc)); });
+    group.items.forEach(function (svc) {
+      list.appendChild(webChip(svc));
+    });
     box.appendChild(list);
     container.appendChild(box);
   });

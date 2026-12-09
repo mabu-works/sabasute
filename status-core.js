@@ -76,8 +76,7 @@ function metricDisk(m) {
 
 function metricAnomaly(m) {
   if (typeof m.systemdFailed !== "number" && typeof m.oom !== "number") return null;
-  return "systemd失敗 " + (m.systemdFailed != null ? m.systemdFailed : "-") + "件 / OOM " +
-    (m.oom != null ? m.oom : "-") + "件";
+  return "systemd失敗 " + (m.systemdFailed != null ? m.systemdFailed : "-") + "件 / OOM " + (m.oom != null ? m.oom : "-") + "件";
 }
 
 function metricLogSize(m) {
@@ -123,7 +122,9 @@ function buildMetricRows(m) {
     ["異常系", metricAnomaly(m)],
     ["ログ容量", metricLogSize(m)]
   ];
-  return candidates.filter(function (pair) { return pair[1] != null && pair[1] !== ""; });
+  return candidates.filter(function (pair) {
+    return pair[1] != null && pair[1] !== "";
+  });
 }
 
 // 🌐 公式サイト行の表示文字列（site が無ければ null）
@@ -155,7 +156,9 @@ function summarizeServers(servers) {
 // 🧮 Webサービスの応答数を数える（items が無ければ null）
 function summarizeWeb(items) {
   if (!items || !items.length) return null;
-  var online = items.filter(function (s) { return s.status === "online"; }).length;
+  var online = items.filter(function (s) {
+    return s.status === "online";
+  }).length;
   return { online: online, total: items.length };
 }
 
@@ -180,7 +183,9 @@ function groupWebItems(items) {
 // 手動更新されるデータファイルなので、壊れたまま公開されないようテストと共に使う。
 function validateStatusData(data) {
   var problems = [];
-  function bad(msg) { problems.push(msg); }
+  function bad(msg) {
+    problems.push(msg);
+  }
   function checkStatus(owner, status) {
     if (!isKnownStatus(status)) bad(owner + " の status が不正です: " + status);
   }
@@ -210,7 +215,10 @@ function validateStatusData(data) {
   } else {
     data.servers.forEach(function (server, i) {
       var owner = "servers[" + i + "](" + (server && server.name) + ")";
-      if (!server || typeof server !== "object") { bad(owner + " がオブジェクトではありません"); return; }
+      if (!server || typeof server !== "object") {
+        bad(owner + " がオブジェクトではありません");
+        return;
+      }
       if (typeof server.name !== "string" || !server.name) bad(owner + " の name がありません");
       if (typeof server.role !== "string") bad(owner + " の role が文字列ではありません");
       checkStatus(owner, server.status);
@@ -235,10 +243,15 @@ function validateStatusData(data) {
     if (!Array.isArray(ws.items)) {
       bad("webServices.items が配列ではありません");
     } else {
-      var catKeys = WEB_CATS.map(function (c) { return c.key; });
+      var catKeys = WEB_CATS.map(function (c) {
+        return c.key;
+      });
       ws.items.forEach(function (item, i) {
         var owner = "webServices.items[" + i + "](" + (item && item.name) + ")";
-        if (!item || typeof item !== "object") { bad(owner + " がオブジェクトではありません"); return; }
+        if (!item || typeof item !== "object") {
+          bad(owner + " がオブジェクトではありません");
+          return;
+        }
         if (typeof item.name !== "string") bad(owner + " の name が文字列ではありません");
         if (typeof item.url !== "string") bad(owner + " の url が文字列ではありません");
         checkStatus(owner, item.status);

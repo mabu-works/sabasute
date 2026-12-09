@@ -65,12 +65,22 @@ test("formatPing: 数値は ms 表記、ロス率つきも扱う", () => {
 
 test("buildMetricRows: 値のある項目だけを固定順で返す（無い項目は省く）", () => {
   const rows = core.buildMetricRows({
-    pingDiscordMs: 10, pingDiscordLoss: 0,
-    cpuPercent: 4.8, loadAvg: "0.22 / 0.09 / 0.03",
-    memoryUsedMb: 675, memoryTotalMb: 960, memoryFreePercent: 29.6,
-    swapPercent: 4.6, diskPercent: 10, diskFreeGb: 85,
-    inodePercent: 4, uptime: "23時間47分",
-    systemdFailed: 0, oom: 0, pm2LogSize: "80K", varLogSize: "65.5M"
+    pingDiscordMs: 10,
+    pingDiscordLoss: 0,
+    cpuPercent: 4.8,
+    loadAvg: "0.22 / 0.09 / 0.03",
+    memoryUsedMb: 675,
+    memoryTotalMb: 960,
+    memoryFreePercent: 29.6,
+    swapPercent: 4.6,
+    diskPercent: 10,
+    diskFreeGb: 85,
+    inodePercent: 4,
+    uptime: "23時間47分",
+    systemdFailed: 0,
+    oom: 0,
+    pm2LogSize: "80K",
+    varLogSize: "65.5M"
   });
   // ping11Ms が無いので「Ping（1.1.1.1）」の行だけが省かれる
   assert.deepEqual(rows, [
@@ -93,12 +103,15 @@ test("buildMetricRows: Ping（1.1.1.1）が無い場合はその行を省く", (
 });
 
 test("buildMetricRows: メモリ・ディスク・異常系・ログ容量の合成", () => {
-  const rows = Object.fromEntries(core.buildMetricRows({
-    memoryUsedMb: 500, memoryTotalMb: 960,
-    diskPercent: 15,
-    systemdFailed: 2,
-    varLogSize: "66.6M"
-  }));
+  const rows = Object.fromEntries(
+    core.buildMetricRows({
+      memoryUsedMb: 500,
+      memoryTotalMb: 960,
+      diskPercent: 15,
+      systemdFailed: 2,
+      varLogSize: "66.6M"
+    })
+  );
   assert.equal(rows["メモリ"], "500MB / 960MB");
   assert.equal(rows["ディスク"], "15% 使用");
   assert.equal(rows["異常系"], "systemd失敗 2件 / OOM -件");
@@ -120,10 +133,7 @@ test("siteLineText: 応答時間と稼働率の両方がある場合", () => {
 });
 
 test("siteLineText: 稼働率だけの場合・どちらも無い場合・site自体が無い場合", () => {
-  assert.equal(
-    core.siteLineText({ name: "公式", status: "down", uptime24hPercent: 98 }),
-    "公式: 停止中（24時間稼働率 98%）"
-  );
+  assert.equal(core.siteLineText({ name: "公式", status: "down", uptime24hPercent: 98 }), "公式: 停止中（24時間稼働率 98%）");
   assert.equal(core.siteLineText({ status: "online" }), "公式サイト: 稼働中");
   assert.equal(core.siteLineText(null), null);
   assert.equal(core.siteLineText(undefined), null);
@@ -138,17 +148,13 @@ test("summarizeServers: サーバーとBotの稼働数を数える", () => {
     { status: "rebuilding" }
   ]);
   assert.deepEqual(s, { serverOnline: 1, serverTotal: 3, botOnline: 2, botTotal: 3 });
-  assert.deepEqual(core.summarizeServers(undefined),
-    { serverOnline: 0, serverTotal: 0, botOnline: 0, botTotal: 0 });
+  assert.deepEqual(core.summarizeServers(undefined), { serverOnline: 0, serverTotal: 0, botOnline: 0, botTotal: 0 });
 });
 
 test("summarizeWeb: 空なら null、あれば応答数を数える", () => {
   assert.equal(core.summarizeWeb([]), null);
   assert.equal(core.summarizeWeb(null), null);
-  assert.deepEqual(
-    core.summarizeWeb([{ status: "online" }, { status: "down" }, { status: "online" }]),
-    { online: 2, total: 3 }
-  );
+  assert.deepEqual(core.summarizeWeb([{ status: "online" }, { status: "down" }, { status: "online" }]), { online: 2, total: 3 });
 });
 
 test("groupWebItems: カテゴリ順に並び、空カテゴリと未知カテゴリを処理する", () => {
@@ -158,8 +164,14 @@ test("groupWebItems: カテゴリ順に並び、空カテゴリと未知カテ�
     { name: "c" },
     { name: "d", cat: "kurashi" }
   ]);
-  assert.deepEqual(groups.map((g) => g.key), ["kurashi", "asobi", "other"]);
-  assert.deepEqual(groups[0].items.map((i) => i.name), ["b", "d"]);
+  assert.deepEqual(
+    groups.map((g) => g.key),
+    ["kurashi", "asobi", "other"]
+  );
+  assert.deepEqual(
+    groups[0].items.map((i) => i.name),
+    ["b", "d"]
+  );
   assert.equal(groups[0].label, "くらし・実用");
 });
 
@@ -197,8 +209,14 @@ test("status.json: 形の検証を通る", () => {
 
 test("status.json: 件数を固定する（サーバー3台・Bot26件・Webスナップショット24件）", () => {
   assert.equal(data.servers.length, 3);
-  assert.deepEqual(data.servers.map((s) => s.name), ["minase", "mabu", "yanagi"]);
-  assert.equal(data.servers.reduce((n, s) => n + s.bots.length, 0), 26);
+  assert.deepEqual(
+    data.servers.map((s) => s.name),
+    ["minase", "mabu", "yanagi"]
+  );
+  assert.equal(
+    data.servers.reduce((n, s) => n + s.bots.length, 0),
+    26
+  );
   assert.equal(data.webServices.items.length, 24);
   assert.equal(data.site.name, "まぶ鯖公式サイト");
 });
@@ -260,7 +278,10 @@ test("セクションページ: web / safety / about の <slug>/index.html が�
 
 test("usageSummary: CPU・メモリ・ディスクの使用率とレベルを返す", () => {
   const u = core.usageSummary({ cpuPercent: 2.7, memoryUsedMb: 669, memoryTotalMb: 960, diskPercent: 56 });
-  assert.deepEqual(u.map((x) => x.label), ["CPU", "メモリ", "ディスク"]);
+  assert.deepEqual(
+    u.map((x) => x.label),
+    ["CPU", "メモリ", "ディスク"]
+  );
   assert.equal(u[0].percent, 2.7);
   assert.equal(u[1].percent, 69.7);
   assert.equal(u[1].level, "warn");

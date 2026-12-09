@@ -1,73 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Webサービス | サーバーステータス</title>
-<meta name="description" content="Vercelで公開しているWebサービス24サイトの応答状況ページです。">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#060a13">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
-<script>
-try {
-  var savedTheme = localStorage.getItem("sabasute-theme");
-  if (savedTheme === "light" || savedTheme === "dark") {
-    document.documentElement.setAttribute("data-theme", savedTheme);
-  }
-} catch (e) { /* テーマ保存が使えない環境ではダークを既定にする */ }
-</script>
-<link rel="stylesheet" href="/style.css">
-</head>
-<body class="page-web">
-<a class="skip-link" href="#main">本文へスキップ</a>
-<header class="topbar">
-  <div class="container topbar-inner">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>サーバーステータス</a>
-    <nav class="main-nav" aria-label="メインナビゲーション">
-      <ul>
-      <li><a href="/minase/">minase</a></li>
-      <li><a href="/mabu/">mabu</a></li>
-      <li><a href="/yanagi/">yanagi</a></li>
-      <li><a href="/web/">Web</a></li>
-      <li><a href="/safety/">安全の仕組み</a></li>
-      <li><a href="/about/">このページについて</a></li>
-      </ul>
-    </nav>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-  </div>
-</header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Webサービス | サーバーステータス</title>
+    <meta name="description" content="Vercelで公開しているWebサービス24サイトの応答状況ページです。" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#060a13" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem("sabasute-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (e) {
+        /* テーマ保存が使えない環境ではダークを既定にする */
+      }
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="page-web">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>サーバーステータス</a>
+        <nav class="main-nav" aria-label="メインナビゲーション">
+          <ul>
+            <li><a href="/minase/">minase</a></li>
+            <li><a href="/mabu/">mabu</a></li>
+            <li><a href="/yanagi/">yanagi</a></li>
+            <li><a href="/web/">Web</a></li>
+            <li><a href="/safety/">安全の仕組み</a></li>
+            <li><a href="/about/">このページについて</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
+      </div>
+    </header>
 
-<div class="container">
-  <header class="page-header">
-    <p class="eyebrow">WEB SERVICES</p>
-    <h1 class="page-title">Webサービス</h1>
-    <p class="lead">Vercelで公開しているWebサービス24サイトの応答状況です。このページ自身とまぶ鯖公式サイトは対象外です。計測: <span id="webCheckedAt">-</span> 時点</p>
-  </header>
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow">WEB SERVICES</p>
+        <h1 class="page-title">Webサービス</h1>
+        <p class="lead">
+          Vercelで公開しているWebサービス24サイトの応答状況です。このページ自身とまぶ鯖公式サイトは対象外です。計測:
+          <span id="webCheckedAt">-</span> 時点
+        </p>
+      </header>
 
-  <main id="main">
-    <p class="site-line" id="webLine" hidden></p>
-    <div id="webGroups"></div>
-    <p class="fetch-error" id="fetchError" hidden>状況データを取得できませんでした。時間をおいて再読み込みしてください。</p>
-    <nav class="pager" aria-label="ページ間の移動">
-      <a href="/yanagi/">← yanagi</a>
-      <a href="/">一覧へ戻る</a>
-      <a href="/safety/">安全の仕組み →</a>
-    </nav>
-  </main>
-</div>
+      <main id="main">
+        <p class="site-line" id="webLine" hidden></p>
+        <div id="webGroups"></div>
+        <p class="fetch-error" id="fetchError" hidden>状況データを取得できませんでした。時間をおいて再読み込みしてください。</p>
+        <nav class="pager" aria-label="ページ間の移動">
+          <a href="/yanagi/">← yanagi</a>
+          <a href="/">一覧へ戻る</a>
+          <a href="/safety/">安全の仕組み →</a>
+        </nav>
+      </main>
+    </div>
 
-<footer class="site-footer container">
-  <p class="footer-brand"><span class="brand-mark" aria-hidden="true"></span>サーバーステータス</p>
-  <p class="footer-desc">まぶ鯖 Bot群の稼働状況</p>
-  <nav class="footer-nav" aria-label="フッターナビゲーション">
-    <a href="/">トップ</a>
-    <a href="/web/">Webサービス</a>
-    <a href="/safety/">安全の仕組み</a>
-    <a href="/about/">このページについて</a>
-  </nav>
-</footer>
-<script src="/status-core.js"></script>
-<script src="/common.js"></script>
-<script src="/web.js"></script>
-</body>
+    <footer class="site-footer container">
+      <p class="footer-brand"><span class="brand-mark" aria-hidden="true"></span>サーバーステータス</p>
+      <p class="footer-desc">まぶ鯖 Bot群の稼働状況</p>
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="/">トップ</a>
+        <a href="/web/">Webサービス</a>
+        <a href="/safety/">安全の仕組み</a>
+        <a href="/about/">このページについて</a>
+      </nav>
+    </footer>
+    <script src="/status-core.js"></script>
+    <script src="/common.js"></script>
+    <script src="/web.js"></script>
+  </body>
 </html>

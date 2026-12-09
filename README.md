@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 3.1.0 |
+| バージョン | 3.2.0 |
 | 状態 | 公開中 |
 | 稼働先 | [sabasute.vercel.app](https://sabasute.vercel.app)（Vercel） |
 | 実装 | 静的 Web サイト（HTML / CSS / JavaScript、api/ で Web サービスの応答状況を自動収集） |
@@ -44,3 +44,19 @@ icons/                アイコン
 vercel.json           Vercel 設定
 tests/                単体テスト（node --test）
 ```
+
+ディレクトリ構造は現行構成を維持する（v3.2.0 で見直し済み）。理由は次のとおり。
+
+- ページディレクトリ（`<slug>/`）は公開 URL と 1 対 1 で対応しており、静的配信の前提になっている
+- ルート直下の JS / CSS / `status.json` は絶対パス（`/common.js` など）で全ページ・Service Worker・テストから参照されているため、サブディレクトリへ移すと互換措置なしに参照が壊れる
+- `api/` は Vercel Functions の配置規約で、ルート直下が必須
+- 参照されていない不要ファイルは見直し時点で存在しなかった
+
+## 🔤 コード整形
+
+整形基準は `.editorconfig` と `.prettierrc.json` に固定している（v3.2.0 で導入）。
+
+- インデントはスペース2つ、改行は LF、ファイル末尾に改行を入れる
+- JavaScript はダブルクォート＋セミコロンあり、末尾カンマなし、1行の目安は140文字（既存コードの流儀に合わせた値）
+- 対象は HTML / CSS / JavaScript / JSON（Markdown と `.github/` は対象外）
+- 整形は Prettier で行う: `prettier --write "index.html" "*/index.html" "*.css" "*.js" "api/*.js" "tests/*.js" "*.json" "manifest.webmanifest"`
