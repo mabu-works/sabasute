@@ -564,3 +564,93 @@ main { display: block; }
 .flow-steps span { color: var(--text-muted); font-size: 0.9rem; }
 
 .theme-toggle svg { width: 18px; height: 18px; display: block; margin: auto; }
+
+/* ---------- フッター（全ページ共通の新構成） ---------- */
+.site-footer { text-align: left; }
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1rem;
+}
+.footer-desc { margin-top: 2px; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-3); }
+.footer-nav a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
+.footer-nav a:hover { color: var(--accent); text-decoration: underline; }
+
+/* ---------- トップページ固有 ---------- */
+.page-home .server-card { position: relative; overflow: hidden; }
+.page-home .server-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.page-home .server-card:hover::before { opacity: 1; }
+.page-home .kpi-tile { border-top: 3px solid var(--border-strong); }
+.page-home .kpi-tile:nth-child(1) { border-top-color: var(--accent); }
+.page-home .kpi-tile:nth-child(2) { border-top-color: var(--accent-2); }
+.page-home .kpi-tile:nth-child(3) { border-top-color: var(--ok); }
+
+/* ---------- サーバー詳細ページ固有 ---------- */
+.page-server .server-hero {
+  background: linear-gradient(160deg, var(--surface-2), var(--surface) 60%);
+  border-color: var(--border-strong);
+}
+.page-server .server-hero-name { font-size: 2rem; letter-spacing: 0.01em; }
+.page-server .metric {
+  border-top: 3px solid var(--border-strong);
+}
+.page-server .metric:nth-child(3n+1) { border-top-color: var(--accent); }
+.page-server .metric:nth-child(3n+2) { border-top-color: var(--accent-2); }
+.page-server .bot-item { transition: border-color 0.15s ease, transform 0.15s ease; }
+.page-server .bot-item:hover { border-color: var(--accent); transform: translateX(2px); }
+.page-server .usage-item { background: var(--surface-2); }
+
+/* ---------- Webサービスページ固有 ---------- */
+.page-web .site-summary {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--surface-2), var(--surface) 65%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-l);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow);
+}
+.page-web .web-group { margin-top: var(--space-6); }
+.page-web .web-group h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 1.1rem;
+}
+.page-web .web-group h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.page-web .chip { padding: 8px 14px; font-size: 0.92rem; }
+
+/* ---------- 安全の仕組みページ固有（補強） ---------- */
+.page-safety .lead { font-size: 1.02rem; }
+.page-safety .layer:nth-child(even) .layer-num {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+}
+
+/* ---------- このページについて固有 ---------- */
+.page-about .about-block h2 {
+  padding-left: var(--space-3);
+  border-left: 4px solid var(--accent);
+  line-height: 1.4;
+}
+.page-about .about-block ul { padding-left: 1.3em; }
+.page-about .about-block li { margin-top: var(--space-1); }
+.page-about .about-block li::marker { color: var(--accent); }
+.page-about .about-block a { font-weight: 600; }

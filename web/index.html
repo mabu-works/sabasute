@@ -18,7 +18,7 @@ try {
 </script>
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="page-web">
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="topbar">
   <div class="container topbar-inner">
@@ -57,7 +57,14 @@ try {
 </div>
 
 <footer class="site-footer container">
-  <p>サーバーステータス / まぶ鯖 Bot群の稼働状況</p>
+  <p class="footer-brand"><span class="brand-mark" aria-hidden="true"></span>サーバーステータス</p>
+  <p class="footer-desc">まぶ鯖 Bot群の稼働状況</p>
+  <nav class="footer-nav" aria-label="フッターナビゲーション">
+    <a href="/">トップ</a>
+    <a href="/web/">Webサービス</a>
+    <a href="/safety/">安全の仕組み</a>
+    <a href="/about/">このページについて</a>
+  </nav>
 </footer>
 <script src="/status-core.js"></script>
 <script src="/common.js"></script>
