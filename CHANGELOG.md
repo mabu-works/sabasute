@@ -2,6 +2,15 @@
 
 更新履歴はこのファイルに記録します。
 
+## v1.1.0（2026-12-09）
+
+### 変更
+
+- status.json を実測で更新（2026-12-09 10:02〜10:03 JST に3台へ SSH で計測）: 削除済みの kura を外して3台構成に、Bot は実稼働に合わせて26件に再編（p1228は5Bot個別表示、Invite Tracker を追加、まぶ鯖系4Botは minase での稼働を反映、mabu は Aegis系＋A.A.S／Trasyiハブ構成に、メモリ総量は4GB増強後の値）
+- Web サービスのスナップショットを同日実測に更新（24サイト全て online）
+- 電車の運行情報のチェック先 URL を `https://densha.vercel.app/info/`（404）から `https://densha.vercel.app/` に修正（api/sites.js とスナップショット両方）
+- Service Worker のキャッシュ名を `sabasute-v2` に更新
+
 ## v1.0.0（2026-11-28）
 
 ### 追加

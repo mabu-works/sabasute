@@ -10,7 +10,7 @@
 var SITES = [
   { name: "ポートフォリオ", url: "https://mabu.vercel.app/", cat: "portfolio" },
   { name: "防災情報Web", url: "https://bosai.vercel.app/", cat: "kurashi" },
-  { name: "電車の運行情報", url: "https://densha.vercel.app/info/", cat: "kurashi" },
+  { name: "電車の運行情報", url: "https://densha.vercel.app/", cat: "kurashi" },
   { name: "環境音ミキサー", url: "https://otoya.vercel.app/", cat: "kurashi" },
   { name: "タイピング練習", url: "https://taipingu.vercel.app/", cat: "kurashi" },
   { name: "集中タイマー", url: "https://shuchuya.vercel.app/", cat: "kurashi" },

@@ -1,12 +1,17 @@
 {
-  "generatedAt": "2026-11-25T17:45:16+09:00",
+  "generatedAt": "2026-12-09T10:06:00+09:00",
   "overall": {
     "status": "online",
     "label": "稼働中",
-    "message": "4台すべてのサーバーとBotが稼働中です。"
+    "message": "3台すべてのサーバーとBotが稼働中です。"
   },
   "servers": [
     {
+      "id": "minase",
+      "name": "minase",
+      "role": "水無瀬組＆ServerNotice＆lolbot＆ツール系＆まぶ鯖系の一部",
+      "status": "online",
+      "note": "まぶ鯖系の4Bot（ゲーム／みまもり／おてつだい／Quote）は現在こちらで稼働中",
       "bots": [
         {
           "name": "水無瀬組 (suzushiro)",
@@ -37,44 +42,11 @@
           "status": "online"
         },
         {
-          "name": "Make It a Quote Py",
+          "name": "Invite Tracker Bot",
           "status": "online"
-        }
-      ],
-      "id": "minase",
-      "name": "minase",
-      "role": "水無瀬組＆ServerNotice＆lolbot＆ツール系",
-      "status": "online",
-      "metrics": {
-        "checkedAt": "2026-11-25T17:37:02+09:00",
-        "uptime": "23時間47分",
-        "pingDiscordMs": 9.873,
-        "pingDiscordLoss": 0,
-        "ping11Ms": 12.177,
-        "ping11Loss": 0,
-        "cpuPercent": 4.8,
-        "loadAvg": "0.22 / 0.09 / 0.03",
-        "memoryUsedMb": 675,
-        "memoryTotalMb": 960,
-        "memoryFreePercent": 29.6,
-        "swapPercent": 4.6,
-        "diskPercent": 10,
-        "diskUsedGb": 9.3,
-        "diskTotalGb": 99,
-        "diskFreeGb": 85,
-        "inodePercent": 4,
-        "processes": 134,
-        "zombies": 0,
-        "systemdFailed": 0,
-        "oom": 0,
-        "pm2LogSize": "80K",
-        "varLogSize": "65.5M"
-      }
-    },
-    {
-      "bots": [
+        },
         {
-          "name": "まぶさば (mabubot)",
+          "name": "Make It a Quote Py",
           "status": "online"
         },
         {
@@ -90,48 +62,119 @@
           "status": "online"
         },
         {
-          "name": "Aegis",
-          "status": "online"
-        },
-        {
           "name": "Make It a Quote",
           "status": "online"
         }
       ],
-      "id": "mabu",
-      "name": "mabu",
-      "role": "まぶ鯖系＆Aegis＆クォート",
-      "status": "online",
       "metrics": {
-        "checkedAt": "2026-11-25T17:37:10+09:00",
-        "uptime": "23時間46分",
-        "pingDiscordMs": 12.567,
+        "checkedAt": "2026-12-09T10:03:16+09:00",
+        "uptime": "1時間32分",
+        "pingDiscordMs": 13.225,
         "pingDiscordLoss": 0,
-        "ping11Ms": 12.898,
+        "ping11Ms": 15.03,
         "ping11Loss": 0,
-        "cpuPercent": 4.8,
-        "loadAvg": "0.01 / 0.02 / 0.00",
-        "memoryUsedMb": 583,
+        "cpuPercent": 8.6,
+        "loadAvg": "0.01 / 0.02 / 0.01",
+        "memoryUsedMb": 680,
         "memoryTotalMb": 960,
-        "memoryFreePercent": 39.2,
-        "swapPercent": 8,
+        "memoryFreePercent": 29.2,
+        "swapPercent": 10.8,
         "diskPercent": 11,
         "diskUsedGb": 11,
         "diskTotalGb": 99,
         "diskFreeGb": 84,
         "inodePercent": 4,
-        "processes": 133,
+        "processes": 134,
         "zombies": 0,
         "systemdFailed": 0,
         "oom": 0,
-        "pm2LogSize": "104K",
-        "varLogSize": "73.9M"
+        "pm2LogSize": "11M",
+        "varLogSize": "280M"
       }
     },
     {
+      "id": "mabu",
+      "name": "mabu",
+      "role": "まぶ鯖系＆Aegis＆Trasyiハブ",
+      "status": "online",
+      "note": "メモリは4GBへ増強済み（2026-12-08）。ディスク使用率は旧版バックアップの蓄積で上昇中",
       "bots": [
         {
-          "name": "p1228",
+          "name": "まぶさば (mabubot)",
+          "status": "online"
+        },
+        {
+          "name": "Aegis",
+          "status": "online"
+        },
+        {
+          "name": "Aegis Global",
+          "status": "online"
+        },
+        {
+          "name": "Aegis Bosai (aegis-bosai)",
+          "status": "online"
+        },
+        {
+          "name": "A.A.S ハブ (a2s)",
+          "status": "online"
+        },
+        {
+          "name": "Trasyiハブ (norikaeya)",
+          "status": "online"
+        }
+      ],
+      "metrics": {
+        "checkedAt": "2026-12-09T10:02:41+09:00",
+        "uptime": "1時間31分",
+        "pingDiscordMs": 15.424,
+        "pingDiscordLoss": 0,
+        "ping11Ms": 8.021,
+        "ping11Loss": 0,
+        "cpuPercent": 4.4,
+        "loadAvg": "0.19 / 0.14 / 0.10",
+        "memoryUsedMb": 2197,
+        "memoryTotalMb": 3914,
+        "memoryFreePercent": 43.9,
+        "swapPercent": 0,
+        "diskPercent": 56,
+        "diskUsedGb": 52,
+        "diskTotalGb": 99,
+        "diskFreeGb": 43,
+        "inodePercent": 7,
+        "processes": 156,
+        "zombies": 0,
+        "systemdFailed": 0,
+        "oom": 0,
+        "pm2LogSize": "33M",
+        "varLogSize": "415M"
+      }
+    },
+    {
+      "id": "yanagi",
+      "name": "yanagi",
+      "role": "p1228系（夜凪鯖）",
+      "status": "online",
+      "note": "p1228は全5Botが systemd で稼働中。VOICEVOX／ローカルAI は pm2 で稼働中",
+      "bots": [
+        {
+          "name": "星燈 (p1228-general)",
+          "status": "online"
+        },
+        {
+          "name": "言ノ葉 (p1228-read-aloud-a)",
+          "status": "online"
+        },
+        {
+          "name": "紡言 (p1228-read-aloud-b)",
+          "status": "online"
+        },
+        {
+          "name": "影縫 (p1228-backstage)",
+          "status": "online"
+        },
+        {
+          "name": "月結 (p1228-tsuyu)",
           "status": "online"
         },
         {
@@ -143,92 +186,30 @@
           "status": "online"
         }
       ],
-      "id": "yanagi",
-      "name": "yanagi",
-      "note": "VOICEVOX 0.26.1 / ローカルAI ともに応答あり",
-      "role": "p1228系",
-      "status": "online",
       "metrics": {
-        "checkedAt": "2026-11-25T17:37:18+09:00",
-        "uptime": "23時間46分",
-        "pingDiscordMs": 15.167,
+        "checkedAt": "2026-12-09T10:03:04+09:00",
+        "uptime": "1時間32分",
+        "pingDiscordMs": 14.847,
         "pingDiscordLoss": 0,
-        "ping11Ms": 7.483,
+        "ping11Ms": 13.059,
         "ping11Loss": 0,
-        "cpuPercent": 4.5,
-        "loadAvg": "0.17 / 0.05 / 0.01",
-        "memoryUsedMb": 500,
+        "cpuPercent": 0,
+        "loadAvg": "0.40 / 0.08 / 0.03",
+        "memoryUsedMb": 475,
         "memoryTotalMb": 960,
-        "memoryFreePercent": 47.8,
-        "swapPercent": 7.8,
-        "diskPercent": 15,
-        "diskUsedGb": 14,
+        "memoryFreePercent": 50.5,
+        "swapPercent": 14.9,
+        "diskPercent": 18,
+        "diskUsedGb": 17,
         "diskTotalGb": 99,
-        "diskFreeGb": 81,
-        "inodePercent": 4,
-        "processes": 132,
+        "diskFreeGb": 78,
+        "inodePercent": 6,
+        "processes": 131,
         "zombies": 0,
         "systemdFailed": 0,
         "oom": 0,
-        "pm2LogSize": "800K",
-        "varLogSize": "66.6M"
-      }
-    },
-    {
-      "bots": [
-        {
-          "name": "のりかえや (norikaeya)",
-          "status": "online"
-        },
-        {
-          "name": "Caddy",
-          "status": "online"
-        },
-        {
-          "name": "WireGuard",
-          "status": "online"
-        },
-        {
-          "name": "AdGuard Home",
-          "status": "online"
-        },
-        {
-          "name": "filebrowser",
-          "status": "online"
-        },
-        {
-          "name": "SMB共有 (smbd)",
-          "status": "online"
-        }
-      ],
-      "id": "kura",
-      "name": "kura",
-      "role": "ユーティリティ（保存・VPN・DNS・ルート検索）",
-      "status": "online",
-      "metrics": {
-        "checkedAt": "2026-11-25T17:37:27+09:00",
-        "uptime": "3時間24分",
-        "pingDiscordMs": 16.717,
-        "pingDiscordLoss": 0,
-        "ping11Ms": 10.915,
-        "ping11Loss": 0,
-        "cpuPercent": 4.8,
-        "loadAvg": "0.16 / 0.08 / 0.02",
-        "memoryUsedMb": 502,
-        "memoryTotalMb": 960,
-        "memoryFreePercent": 47.7,
-        "swapPercent": 0.3,
-        "diskPercent": 7,
-        "diskUsedGb": 5.8,
-        "diskTotalGb": 99,
-        "diskFreeGb": 89,
-        "inodePercent": 3,
-        "processes": 135,
-        "zombies": 0,
-        "systemdFailed": 0,
-        "oom": 0,
-        "pm2LogSize": "なし（未導入）",
-        "varLogSize": "16.8M"
+        "pm2LogSize": "1.3M",
+        "varLogSize": "287M"
       }
     }
   ],
@@ -236,178 +217,178 @@
     "name": "まぶ鯖公式サイト",
     "url": "https://mabusaba.vercel.app",
     "status": "online",
-    "responseMs": 1235,
+    "responseMs": 423,
     "uptime24hPercent": 100
   },
   "webServices": {
-    "checkedAt": "2026-11-20T18:34:43+09:00",
+    "checkedAt": "2026-12-09T10:03:46+09:00",
     "items": [
       {
         "name": "ポートフォリオ",
         "url": "https://mabu.vercel.app/",
         "status": "online",
-        "responseMs": 1402,
+        "responseMs": 127,
         "cat": "portfolio"
       },
       {
         "name": "防災情報Web",
         "url": "https://bosai.vercel.app/",
         "status": "online",
-        "responseMs": 1216,
+        "responseMs": 133,
         "cat": "kurashi"
       },
       {
         "name": "電車の運行情報",
-        "url": "https://densha.vercel.app/info/",
+        "url": "https://densha.vercel.app/",
         "status": "online",
-        "responseMs": 1164,
+        "responseMs": 582,
         "cat": "kurashi"
       },
       {
         "name": "環境音ミキサー",
         "url": "https://otoya.vercel.app/",
         "status": "online",
-        "responseMs": 1456,
+        "responseMs": 313,
         "cat": "kurashi"
       },
       {
         "name": "タイピング練習",
         "url": "https://taipingu.vercel.app/",
         "status": "online",
-        "responseMs": 1272,
+        "responseMs": 278,
         "cat": "kurashi"
       },
       {
         "name": "集中タイマー",
         "url": "https://shuchuya.vercel.app/",
         "status": "online",
-        "responseMs": 1385,
+        "responseMs": 291,
         "cat": "kurashi"
       },
       {
         "name": "QRコードメーカー",
         "url": "https://qruya.vercel.app/",
         "status": "online",
-        "responseMs": 903,
+        "responseMs": 310,
         "cat": "kurashi"
       },
       {
         "name": "席替え",
         "url": "https://sekiya.vercel.app/",
         "status": "online",
-        "responseMs": 1124,
+        "responseMs": 283,
         "cat": "kurashi"
       },
       {
         "name": "パスワード生成",
         "url": "https://pasuya.vercel.app/",
         "status": "online",
-        "responseMs": 1098,
+        "responseMs": 276,
         "cat": "kurashi"
       },
       {
         "name": "Quote画像",
         "url": "https://miaq.vercel.app/",
         "status": "online",
-        "responseMs": 937,
+        "responseMs": 302,
         "cat": "gazou"
       },
       {
         "name": "Fake Tweet",
         "url": "https://nisetsui.vercel.app/",
         "status": "online",
-        "responseMs": 867,
+        "responseMs": 297,
         "cat": "gazou"
       },
       {
         "name": "架空プロフィール",
         "url": "https://kakupro.vercel.app/",
         "status": "online",
-        "responseMs": 1356,
+        "responseMs": 295,
         "cat": "gazou"
       },
       {
         "name": "ドクカキ",
         "url": "https://dokukaki.vercel.app/",
         "status": "online",
-        "responseMs": 692,
+        "responseMs": 117,
         "cat": "gazou"
       },
       {
         "name": "画像モザイク",
         "url": "https://mozaya.vercel.app/",
         "status": "online",
-        "responseMs": 1140,
+        "responseMs": 320,
         "cat": "gazou"
       },
       {
         "name": "カラーパレット",
         "url": "https://iropare.vercel.app/",
         "status": "online",
-        "responseMs": 903,
+        "responseMs": 270,
         "cat": "gazou"
       },
       {
         "name": "診断メーカー",
         "url": "https://shindanya.vercel.app/",
         "status": "online",
-        "responseMs": 782,
+        "responseMs": 293,
         "cat": "uranai"
       },
       {
         "name": "おみくじ",
         "url": "https://mikuji.vercel.app/",
         "status": "online",
-        "responseMs": 934,
+        "responseMs": 137,
         "cat": "uranai"
       },
       {
         "name": "話題ガチャ",
         "url": "https://wadaiya.vercel.app/",
         "status": "online",
-        "responseMs": 761,
+        "responseMs": 349,
         "cat": "asobi"
       },
       {
         "name": "あみだくじ",
         "url": "https://amidaya.vercel.app/",
         "status": "online",
-        "responseMs": 970,
+        "responseMs": 293,
         "cat": "asobi"
       },
       {
         "name": "ルーレット",
         "url": "https://ruletto.vercel.app/",
         "status": "online",
-        "responseMs": 871,
+        "responseMs": 365,
         "cat": "asobi"
       },
       {
         "name": "暗号・謎解き",
         "url": "https://nazoya.vercel.app/",
         "status": "online",
-        "responseMs": 933,
+        "responseMs": 309,
         "cat": "asobi"
       },
       {
         "name": "ミニゲーム集",
         "url": "https://chibigame.vercel.app/",
         "status": "online",
-        "responseMs": 930,
+        "responseMs": 306,
         "cat": "asobi"
       },
       {
         "name": "抽選ツール",
         "url": "https://kujiya.vercel.app/",
         "status": "online",
-        "responseMs": 968,
+        "responseMs": 293,
         "cat": "asobi"
       },
       {
         "name": "グループ分け",
         "url": "https://wakeya.vercel.app/",
         "status": "online",
-        "responseMs": 740,
+        "responseMs": 302,
         "cat": "asobi"
       }
     ]

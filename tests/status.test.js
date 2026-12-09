@@ -195,10 +195,10 @@ test("status.json: 形の検証を通る", () => {
   assert.deepEqual(core.validateStatusData(data), []);
 });
 
-test("status.json: 件数を固定する（サーバー4台・Bot23件・Webスナップショット24件）", () => {
-  assert.equal(data.servers.length, 4);
-  assert.deepEqual(data.servers.map((s) => s.name), ["minase", "mabu", "yanagi", "kura"]);
-  assert.equal(data.servers.reduce((n, s) => n + s.bots.length, 0), 23);
+test("status.json: 件数を固定する（サーバー3台・Bot26件・Webスナップショット24件）", () => {
+  assert.equal(data.servers.length, 3);
+  assert.deepEqual(data.servers.map((s) => s.name), ["minase", "mabu", "yanagi"]);
+  assert.equal(data.servers.reduce((n, s) => n + s.bots.length, 0), 26);
   assert.equal(data.webServices.items.length, 24);
   assert.equal(data.site.name, "まぶ鯖公式サイト");
 });
