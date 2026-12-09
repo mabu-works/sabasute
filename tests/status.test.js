@@ -248,3 +248,11 @@ test("詳細ページ: 全サーバーの <slug>/index.html があり、server.j
   }
   assert.ok(fs.existsSync(path.join(ROOT, "server.js")), "server.js がある");
 });
+
+test("セクションページ: web / safety / about の <slug>/index.html がある", () => {
+  for (const slug of ["web", "safety", "about"]) {
+    assert.ok(fs.existsSync(path.join(ROOT, slug, "index.html")), slug + " のページがある");
+  }
+  assert.ok(fs.existsSync(path.join(ROOT, "theme.js")), "theme.js がある");
+  assert.ok(fs.existsSync(path.join(ROOT, "web.js")), "web.js がある");
+});
