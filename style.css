@@ -488,3 +488,77 @@ main { display: block; }
   .chip, .usage-fill, .skip-link { transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- 安全の仕組みページ（/safety/）固有 ---------- */
+.layer-list { display: grid; gap: var(--space-5); margin-top: var(--space-5); counter-reset: layer; }
+.layer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  padding: var(--space-5);
+  box-shadow: var(--shadow);
+}
+.layer-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); flex-wrap: wrap; }
+.layer-num {
+  counter-increment: layer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--bg);
+  font-weight: 800;
+  font-size: 1.05rem;
+  flex: none;
+}
+:root[data-theme="light"] .layer-num { color: #ffffff; }
+.layer-head h2 { font-size: 1.3rem; }
+.layer-tag {
+  margin-left: auto;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 12px;
+  white-space: nowrap;
+}
+.layer-lead { color: var(--text-muted); max-width: 46em; }
+.layer-points { list-style: none; margin-top: var(--space-4); display: grid; gap: var(--space-3); }
+@media (min-width: 680px) { .layer-points { grid-template-columns: 1fr 1fr; } }
+.layer-points li {
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  padding: var(--space-3) var(--space-4);
+}
+.layer-points strong { display: block; margin-bottom: 2px; }
+.layer-points span { color: var(--text-muted); font-size: 0.92rem; }
+.flow {
+  margin-top: var(--space-6);
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-l);
+  padding: var(--space-5);
+  box-shadow: var(--shadow);
+}
+.flow h2 { font-size: 1.3rem; margin-bottom: var(--space-2); }
+.flow-lead { color: var(--text-muted); }
+.flow-steps {
+  list-style: none;
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 760px) { .flow-steps { grid-template-columns: repeat(4, 1fr); } }
+.flow-steps li {
+  position: relative;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  padding: var(--space-3) var(--space-4);
+}
+.flow-steps strong { display: block; margin-bottom: 2px; }
+.flow-steps span { color: var(--text-muted); font-size: 0.9rem; }
