@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サーバー詳細 | サーバーステータス</title>
+<meta name="description" content="運用サーバーの詳細な稼働状況ページです。">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a0f1c">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<script>
+try {
+  var savedTheme = localStorage.getItem("sabasute-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) { /* テーマ保存が使えない環境ではダークを既定にする */ }
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/">サーバーステータス</a>
+    <span class="nav-status"><span class="dot dot-unknown" id="navDot"></span><span id="navLabel">読み込み中</span></span>
+    <span class="topbar-links">
+      <a href="/">← 一覧へ戻る</a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
+    </span>
+  </div>
+</nav>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">SERVER DETAIL</p>
+    <h1><span class="dot" id="detailDot"></span> <span id="detailName">読み込み中…</span></h1>
+    <p class="lead" id="detailRole"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="overall" aria-label="サーバーの詳細">
+    <p class="overall-status"><span class="dot dot-unknown" id="detailStatusDot"></span><span id="detailStatusLabel">読み込み中…</span></p>
+    <p class="server-note" id="detailNote" hidden></p>
+    <div class="metrics" id="detailMetrics"></div>
+    <p class="metrics-at" id="detailMeasuredAt" hidden></p>
+    <p class="updated">最終更新: <span id="generatedAt">-</span>（このページは5分ごとに自動で再取得します）</p>
+  </section>
+
+  <section aria-label="Botの一覧">
+    <h2 class="sec-title">🤖 このサーバーのBot</h2>
+    <div class="bot-pills" id="detailBots"></div>
+  </section>
+
+  <nav class="detail-nav" aria-label="サーバー間の移動">
+    <a id="prevServer" hidden>← 前のサーバー</a>
+    <a href="/">一覧へ戻る</a>
+    <a id="nextServer" hidden>次のサーバー →</a>
+  </nav>
+
+  <p class="fetch-error" id="fetchError" hidden>状況データを取得できませんでした。時間をおいて再読み込みしてください。</p>
+</main>
+
+<footer class="site-footer wrap">
+  <p>サーバーステータス / まぶ鯖 Bot群の稼働状況</p>
+</footer>
+
+<script src="/status-core.js"></script>
+<script src="/server.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

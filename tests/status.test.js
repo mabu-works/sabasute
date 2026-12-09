@@ -235,3 +235,16 @@ test("manifest.webmanifest: 名称とテーマ色を固定する", () => {
   assert.equal(manifest.display, "standalone");
   assert.equal(manifest.icons.length, 3);
 });
+
+// ---------- 🔗 サーバー詳細ページ（/<slug>/） ----------
+
+test("詳細ページ: 全サーバーの <slug>/index.html があり、server.js を読み込む", () => {
+  for (const server of data.servers) {
+    const p = path.join(ROOT, server.id, "index.html");
+    assert.ok(fs.existsSync(p), server.id + " の詳細ページがある");
+    const html = fs.readFileSync(p, "utf8");
+    assert.ok(html.includes("/server.js"), server.id + " が server.js を読み込む");
+    assert.ok(html.includes("/status-core.js"), server.id + " が status-core.js を読み込む");
+  }
+  assert.ok(fs.existsSync(path.join(ROOT, "server.js")), "server.js がある");
+});

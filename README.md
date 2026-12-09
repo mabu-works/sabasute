@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.1.0 |
+| バージョン | 1.2.0 |
 | 状態 | 公開中 |
 | 稼働先 | [sabasute.vercel.app](https://sabasute.vercel.app)（Vercel） |
 | 実装 | 静的 Web サイト（HTML / CSS / JavaScript、api/ で Web サービスの応答状況を自動収集） |
@@ -30,7 +30,9 @@
 ## 📁 ファイル構成
 
 ```
-index.html            画面
+index.html            画面（トップ）
+<slug>/index.html     サーバー詳細ページ（minase / mabu / yanagi）
+server.js             詳細ページの描画（URLの slug から該当サーバーを表示）
 style.css             スタイル
 status-core.js        表示変換の純粋ロジック（テスト対象）
 app.js                取得と描画

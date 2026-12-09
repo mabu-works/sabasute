@@ -79,6 +79,11 @@ function serverCard(server) {
   title.appendChild(document.createTextNode(server.name));
   head.appendChild(title);
   head.appendChild(el("span", "badge badge-" + (server.status || "unknown"), sMeta.label));
+  if (server.id) {
+    var detail = el("a", "detail-link", "詳細を見る →");
+    detail.href = "/" + server.id + "/";
+    head.appendChild(detail);
+  }
   card.appendChild(head);
 
   card.appendChild(el("p", "server-role", server.role || ""));
