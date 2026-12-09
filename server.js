@@ -1,12 +1,13 @@
 "use strict";
 // ============================================================
-// サーバー詳細ページ（/<slug>/）の描画
+// 🖥️ サーバー詳細ページ（/<slug>/）の描画
 // URL の最初のパス要素をサーバーの id（slug）として status.json
 // から該当サーバーを引き、役割・使用率・メトリクス・Bot一覧と
 // 前後のサーバーへの移動リンクを表示する。
 // 共通部品は common.js、表示変換は status-core.js。
 // ============================================================
 
+// 🔗 パス名から先頭の要素（サーバーの slug）を取り出す
 function slugFromPath(pathname) {
   var parts = String(pathname || "")
     .split("/")
@@ -16,6 +17,7 @@ function slugFromPath(pathname) {
   return parts.length ? parts[0] : "";
 }
 
+// 🎨 status.json のデータでサーバー詳細ページを描く
 function render(data) {
   var slug = slugFromPath(window.location.pathname);
   var servers = data.servers || [];

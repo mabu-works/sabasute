@@ -11,6 +11,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#060a13" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <!-- 🎨 テーマ初期化（描画前に保存済みテーマを data-theme へ反映する） -->
     <script>
       try {
         var savedTheme = localStorage.getItem("sabasute-theme");
@@ -18,7 +19,7 @@
           document.documentElement.setAttribute("data-theme", savedTheme);
         }
       } catch (e) {
-        /* テーマ保存が使えない環境ではダークを既定にする */
+        /* 🌙 テーマ保存が使えない環境ではダークを既定にする */
       }
     </script>
     <link rel="stylesheet" href="/style.css" />

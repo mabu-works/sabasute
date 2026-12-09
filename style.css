@@ -1,14 +1,14 @@
 /* ============================================================
-   サーバーステータス — スタイルシート（v3 基礎から再構築）
-   構成: 1. デザイントークン / 2. ベース / 3. レイアウト /
-         4. コンポーネント / 5. ページ固有 / 6. モーション配慮
+   🖥️ サーバーステータス — スタイルシート（v3 基礎から再構築）
+   構成: デザイントークン / ベース / レイアウト /
+         コンポーネント / ページ固有 / モーション配慮
    テーマは data-theme 属性で切り替え、色は全てトークン経由。
    文字色のコントラスト比は両テーマとも 4.5:1 以上を基準とする。
    ============================================================ */
 
-/* ---------- 1. デザイントークン ---------- */
+/* ---------- 🎨 デザイントークン ---------- */
 :root {
-  /* 色（ダーク） */
+  /* 🎨 色（ダーク） */
   --bg: #060a13;
   --surface: #0d1524;
   --surface-2: #141f36;
@@ -29,7 +29,7 @@
   --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
   color-scheme: dark;
 
-  /* 形・余白・文字 */
+  /* 📐 形・余白・文字 */
   --radius-s: 10px;
   --radius-m: 14px;
   --radius-l: 20px;
@@ -67,7 +67,7 @@
   color-scheme: light;
 }
 
-/* ---------- 2. ベース ---------- */
+/* ---------- 🧱 ベース ---------- */
 *,
 *::before,
 *::after {
@@ -122,7 +122,7 @@ button:focus-visible {
   top: var(--space-3);
 }
 
-/* ---------- 3. レイアウト ---------- */
+/* ---------- 📐 レイアウト ---------- */
 .container {
   max-width: var(--layout-width);
   margin-inline: auto;
@@ -156,8 +156,8 @@ main {
   margin-left: auto;
 }
 
-/* ---------- 4. コンポーネント ---------- */
-/* 上部バー */
+/* ---------- 🧩 コンポーネント ---------- */
+/* 🔝 上部バー */
 .topbar {
   position: sticky;
   top: 0;
@@ -240,7 +240,7 @@ main {
   }
 }
 
-/* ページヘッダー */
+/* 📄 ページヘッダー */
 .page-header {
   padding: 38px 0 6px;
 }
@@ -273,7 +273,7 @@ main {
   max-width: 46em;
 }
 
-/* ステータスドット */
+/* 🟢 ステータスドット */
 .dot {
   display: inline-block;
   width: 14px;
@@ -302,7 +302,7 @@ main {
   background: var(--status-unknown);
 }
 
-/* バッジ */
+/* 🏷️ バッジ */
 .badge {
   font-size: 0.78rem;
   font-weight: 700;
@@ -325,7 +325,7 @@ main {
   color: var(--status-warn);
 }
 
-/* 全体状況カードと KPI */
+/* 📊 全体状況カードと KPI */
 .status-hero {
   position: relative;
   background: linear-gradient(180deg, var(--surface-2), var(--surface));
@@ -403,7 +403,7 @@ main {
   font-weight: 600;
 }
 
-/* サーバーカード */
+/* 🖥️ サーバーカード */
 .server-list {
   display: grid;
   gap: 18px;
@@ -459,7 +459,7 @@ main {
   margin-left: auto;
 }
 
-/* 使用率バー */
+/* 📊 使用率バー */
 .usage-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -511,7 +511,7 @@ main {
   background: var(--status-down);
 }
 
-/* メトリクス */
+/* 📋 メトリクス */
 .metric-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -543,7 +543,7 @@ main {
   margin-top: var(--space-2);
 }
 
-/* Bot ピル */
+/* 🤖 Bot ピル */
 .bot-list {
   display: flex;
   flex-wrap: wrap;
@@ -565,7 +565,7 @@ main {
   font-size: 0.8rem;
 }
 
-/* Web サービスチップ */
+/* 🌐 Web サービスチップ */
 .web-lead {
   color: var(--text-muted);
   margin-top: var(--space-3);
@@ -612,7 +612,7 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
-/* 安全の仕組み */
+/* 🛡️ 安全の仕組み */
 .safety-lead {
   color: var(--text-muted);
   margin-top: var(--space-3);
@@ -648,7 +648,7 @@ main {
   margin: var(--space-1) 0;
 }
 
-/* 前後ナビ・フッター・その他 */
+/* 🧭 前後ナビ・フッター・その他 */
 .pager {
   display: flex;
   justify-content: space-between;
@@ -685,7 +685,7 @@ main {
   border-top: 1px solid var(--border);
 }
 
-/* ---------- 5. モーション配慮 ---------- */
+/* ---------- 🎞️ モーション配慮 ---------- */
 .status-headline .dot-online {
   animation: pulse 2.4s ease-in-out infinite;
 }
@@ -712,7 +712,7 @@ main {
   }
 }
 
-/* ---------- 安全の仕組みページ（/safety/）固有 ---------- */
+/* ---------- 🛡️ 安全の仕組みページ（/safety/）固有 ---------- */
 .layer-list {
   display: grid;
   gap: var(--space-5);
@@ -841,7 +841,7 @@ main {
   margin: auto;
 }
 
-/* ---------- フッター（全ページ共通の新構成） ---------- */
+/* ---------- 🦶 フッター（全ページ共通の新構成） ---------- */
 .site-footer {
   text-align: left;
 }
@@ -872,7 +872,7 @@ main {
   text-decoration: underline;
 }
 
-/* ---------- トップページ固有 ---------- */
+/* ---------- 🏠 トップページ固有 ---------- */
 .page-home .server-card {
   position: relative;
   overflow: hidden;
@@ -902,7 +902,7 @@ main {
   border-top-color: var(--ok);
 }
 
-/* ---------- サーバー詳細ページ固有 ---------- */
+/* ---------- 🖥️ サーバー詳細ページ固有 ---------- */
 .page-server .server-hero {
   background: linear-gradient(160deg, var(--surface-2), var(--surface) 60%);
   border-color: var(--border-strong);
@@ -933,7 +933,7 @@ main {
   background: var(--surface-2);
 }
 
-/* ---------- Webサービスページ固有 ---------- */
+/* ---------- 🌐 Webサービスページ固有 ---------- */
 .page-web .site-summary {
   font-size: 1.05rem;
   font-weight: 700;
@@ -964,7 +964,7 @@ main {
   font-size: 0.92rem;
 }
 
-/* ---------- 安全の仕組みページ固有（補強） ---------- */
+/* ---------- 🛡️ 安全の仕組みページ固有（補強） ---------- */
 .page-safety .lead {
   font-size: 1.02rem;
 }
@@ -972,7 +972,7 @@ main {
   background: linear-gradient(135deg, var(--accent-2), var(--accent));
 }
 
-/* ---------- このページについて固有 ---------- */
+/* ---------- 📄 このページについて固有 ---------- */
 .page-about .about-block h2 {
   padding-left: var(--space-3);
   border-left: 4px solid var(--accent);

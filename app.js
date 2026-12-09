@@ -1,13 +1,16 @@
 "use strict";
 // ============================================================
-// トップページの描画
+// 🏠 トップページの描画
 // 全体状況（ヒーロー＋KPI）、サーバーカード一覧、Webサービス欄。
 // Webサービスは /api/web-status のライブ値を優先し、失敗時は
 // status.json の webServices スナップショットで表示する。
 // 共通部品は common.js、表示変換は status-core.js。
 // ============================================================
 
-// ---------- Webサービス欄 ----------
+// ----------------------------------------
+// 🌐 Webサービス欄
+// ----------------------------------------
+// 🌐 Webサービス1件分のチップ（リンク＋状態ドット＋応答時間）を作る
 function webChip(svc) {
   var meta = statusMeta(svc.status);
   var chip = el("a", "chip");
@@ -20,6 +23,7 @@ function webChip(svc) {
   return chip;
 }
 
+// 🌐 Webサービス欄（サマリ行・KPI・カテゴリ別チップ）を描く
 function renderWeb(items, checkedAt) {
   var summary = summarizeWeb(items);
 
@@ -56,6 +60,7 @@ function renderWeb(items, checkedAt) {
   if (checked && text) checked.textContent = text;
 }
 
+// 🌐 ライブ値を取得して Webサービス欄を上書きする（失敗時はスナップショット表示のまま）
 async function loadWebLive() {
   try {
     var res = await fetch("/api/web-status");
@@ -63,11 +68,14 @@ async function loadWebLive() {
     var data = await res.json();
     if (data && data.items && data.items.length) renderWeb(data.items, data.checkedAt);
   } catch (e) {
-    console.error(e); // スナップショット表示のままにする
+    console.error(e); // ⚠️ 失敗時はスナップショット表示のままにする
   }
 }
 
-// ---------- サーバーカード ----------
+// ----------------------------------------
+// 🖥️ サーバーカード
+// ----------------------------------------
+// 🖥️ サーバー1台分のカード（状態・使用率・メトリクス・Bot一覧）を作る
 function serverCard(server) {
   var meta = statusMeta(server.status);
   var card = el("article", "server-card is-" + (server.status || "unknown"));
@@ -102,7 +110,10 @@ function serverCard(server) {
   return card;
 }
 
-// ---------- 全体描画 ----------
+// ----------------------------------------
+// 🎨 全体描画
+// ----------------------------------------
+// 🎨 status.json のデータでトップページ全体を描く
 function render(data) {
   var overall = data.overall || {};
   var meta = statusMeta(overall.status);
