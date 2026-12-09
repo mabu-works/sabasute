@@ -245,6 +245,7 @@ test("詳細ページ: 全サーバーの <slug>/index.html があり、server.j
     const html = fs.readFileSync(p, "utf8");
     assert.ok(html.includes("/server.js"), server.id + " が server.js を読み込む");
     assert.ok(html.includes("/status-core.js"), server.id + " が status-core.js を読み込む");
+    assert.ok(html.includes("/common.js"), server.id + " が common.js を読み込む");
   }
   assert.ok(fs.existsSync(path.join(ROOT, "server.js")), "server.js がある");
 });
@@ -253,7 +254,7 @@ test("セクションページ: web / safety / about の <slug>/index.html が�
   for (const slug of ["web", "safety", "about"]) {
     assert.ok(fs.existsSync(path.join(ROOT, slug, "index.html")), slug + " のページがある");
   }
-  assert.ok(fs.existsSync(path.join(ROOT, "theme.js")), "theme.js がある");
+  assert.ok(fs.existsSync(path.join(ROOT, "common.js")), "common.js がある");
   assert.ok(fs.existsSync(path.join(ROOT, "web.js")), "web.js がある");
 });
 

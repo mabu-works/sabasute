@@ -6,7 +6,7 @@
 <title>Webサービス | サーバーステータス</title>
 <meta name="description" content="Vercelで公開しているWebサービス24サイトの応答状況ページです。">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#060a13">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <script>
 try {
@@ -19,53 +19,48 @@ try {
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<nav class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="/">サーバーステータス</a>
-    <span class="topbar-links">
-      <a href="/minase/">minase</a>
-      <a href="/mabu/">mabu</a>
-      <a href="/yanagi/">yanagi</a>
-      <a href="/web/">Web</a>
-      <a href="/safety/">安全の仕組み</a>
-      <a href="/about/">このページについて</a>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
-    </span>
-  </div>
-</nav>
-
-<header class="site-header">
-  <div class="wrap">
-    <p class="eyebrow">WEB SERVICES</p>
-    <h1>🌐 Webサービス</h1>
-    <p class="lead">Vercelで公開しているWebサービス24サイトの応答状況です（サーバーステータスのページ自身と、まぶ鯖公式サイトは除いています）。計測: <span id="webCheckedAt">-</span> 時点</p>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>サーバーステータス</a>
+    <nav class="main-nav" aria-label="メインナビゲーション">
+      <ul>
+      <li><a href="/minase/">minase</a></li>
+      <li><a href="/mabu/">mabu</a></li>
+      <li><a href="/yanagi/">yanagi</a></li>
+      <li><a href="/web/">Web</a></li>
+      <li><a href="/safety/">安全の仕組み</a></li>
+      <li><a href="/about/">このページについて</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
   </div>
 </header>
-<main class="wrap">
-  <section class="web-services" aria-label="Webサービスの状況">
-    <p class="site-line" id="webLine" hidden></p>
-    <div id="webChips" class="web-groups"></div>
-  </section>
-  <p class="fetch-error" id="fetchError" hidden>状況データを取得できませんでした。時間をおいて再読み込みしてください。</p>
-  <nav class="detail-nav" aria-label="ページ間の移動">
-    <a href="/yanagi/">← yanagi</a>
-    <a href="/">一覧へ戻る</a>
-    <a href="/safety/">安全の仕組み →</a>
-  </nav>
-</main>
 
-<footer class="site-footer wrap">
+<div class="container">
+  <header class="page-header">
+    <p class="eyebrow">WEB SERVICES</p>
+    <h1 class="page-title">🌐 Webサービス</h1>
+    <p class="lead">Vercelで公開しているWebサービス24サイトの応答状況です（サーバーステータスのページ自身と、まぶ鯖公式サイトは除いています）。計測: <span id="webCheckedAt">-</span> 時点</p>
+  </header>
+
+  <main id="main">
+    <p class="site-line" id="webLine" hidden></p>
+    <div id="webGroups"></div>
+    <p class="fetch-error" id="fetchError" hidden>状況データを取得できませんでした。時間をおいて再読み込みしてください。</p>
+    <nav class="pager" aria-label="ページ間の移動">
+      <a href="/yanagi/">← yanagi</a>
+      <a href="/">一覧へ戻る</a>
+      <a href="/safety/">安全の仕組み →</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer container">
   <p>サーバーステータス / まぶ鯖 Bot群の稼働状況</p>
 </footer>
 <script src="/status-core.js"></script>
+<script src="/common.js"></script>
 <script src="/web.js"></script>
-<script src="/theme.js"></script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
-  });
-}
-</script>
 </body>
 </html>

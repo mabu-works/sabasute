@@ -6,7 +6,7 @@
 <title>サーバーステータス | まぶ鯖Bot群の稼働状況</title>
 <meta name="description" content="まぶ鯖・水無瀬組・夜凪鯖で動くBot群の稼働状況を公開するページです。">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#060a13">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <script>
 try {
@@ -16,63 +16,64 @@ try {
   }
 } catch (e) { /* テーマ保存が使えない環境ではダークを既定にする */ }
 </script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<nav class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="#top">サーバーステータス</a>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>サーバーステータス</a>
     <span class="nav-status"><span class="dot dot-unknown" id="navDot"></span><span id="navLabel">読み込み中</span></span>
-    <span class="topbar-links">
-      <a href="#servers-sec">サーバー</a>
-      <a href="#web-sec">Web</a>
-      <a href="#safety-sec">安全の仕組み</a>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
-    </span>
-  </div>
-</nav>
-
-<header class="site-header" id="top">
-  <div class="wrap">
-    <p class="eyebrow">SERVER STATUS</p>
-    <h1>サーバーステータス</h1>
-    <p class="lead">まぶ鯖・水無瀬組・夜凪鯖で動く Bot 群と、公開中の Web サービスの稼働状況です。</p>
+    <nav class="main-nav" aria-label="メインナビゲーション">
+      <ul>
+      <li><a href="/minase/">minase</a></li>
+      <li><a href="/mabu/">mabu</a></li>
+      <li><a href="/yanagi/">yanagi</a></li>
+      <li><a href="/web/">Web</a></li>
+      <li><a href="/safety/">安全の仕組み</a></li>
+      <li><a href="/about/">このページについて</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
   </div>
 </header>
 
-<main class="wrap">
-  <!-- 📊 全体の状況 -->
-  <section class="overall" id="overall" aria-label="全体の状況">
-    <p class="overall-status"><span class="dot dot-unknown" id="overallDot"></span><span id="overallLabel">読み込み中…</span></p>
-    <p class="overall-message" id="overallMessage"></p>
-    <p class="site-line" id="siteLine" hidden></p>
-    <p class="site-line" id="webLine" hidden></p>
-    <div class="summary-tiles" id="summaryTiles" hidden>
-      <div class="tile"><p class="tile-label">サーバー</p><p class="tile-value" id="tileServers">-</p></div>
-      <div class="tile"><p class="tile-label">Bot</p><p class="tile-value" id="tileBots">-</p></div>
-      <div class="tile"><p class="tile-label">Webサービス</p><p class="tile-value" id="tileWeb">-</p></div>
-    </div>
-    <p class="updated">最終更新: <span id="generatedAt">-</span>（このページは5分ごとに自動で再取得します）</p>
-  </section>
+<div class="container">
+  <header class="page-header">
+    <p class="eyebrow">SERVER STATUS</p>
+    <h1 class="page-title">サーバーステータス</h1>
+    <p class="lead">まぶ鯖・水無瀬組・夜凪鯖で動く Bot 群と、公開中の Web サービスの稼働状況です。</p>
+  </header>
 
-  <!-- 🖥️ サーバー -->
-  <section id="servers-sec" aria-label="サーバーの状況">
-    <h2 class="sec-title">🖥️ サーバー</h2>
-    <div id="servers" class="servers"></div>
-  </section>
+  <main id="main">
+    <section class="status-hero" id="statusHero" aria-label="全体の状況">
+      <h2 class="status-headline"><span class="dot dot-unknown" id="overallDot"></span><span id="overallLabel">読み込み中…</span></h2>
+      <p class="status-message" id="overallMessage"></p>
+      <p class="site-line" id="siteLine" hidden></p>
+      <p class="site-line" id="webLine" hidden></p>
+      <div class="kpi-grid">
+        <div class="kpi"><p class="kpi-label">サーバー</p><p class="kpi-value" id="kpiServers">-</p></div>
+        <div class="kpi"><p class="kpi-label">Bot・サービス</p><p class="kpi-value" id="kpiBots">-</p></div>
+        <div class="kpi"><p class="kpi-label">Webサービス</p><p class="kpi-value" id="kpiWeb">-</p></div>
+      </div>
+      <p class="updated-at">最終更新: <span id="generatedAt">-</span>（このページは5分ごとに自動で再取得します）</p>
+    </section>
 
-  <!-- 🌐 Webサービス -->
-  <section class="web-services" id="web-sec" aria-label="Webサービスの状況">
-    <h2 class="sec-title">🌐 Webサービス <a class="detail-link" href="/web/">詳細ページ →</a></h2>
-    <p class="web-lead">Vercelで公開しているWebサービス24サイトの応答状況です（このページ自身と、上の全体状況にある まぶ鯖公式サイト は除いています）。計測: <span id="webCheckedAt">-</span> 時点</p>
-    <div id="webChips" class="web-groups"></div>
-  </section>
+    <section class="section" aria-label="サーバーの状況">
+      <h2 class="section-title">🖥️ サーバー</h2>
+      <div class="server-list" id="serverList"></div>
+    </section>
 
-  <!-- 🛡️ 安全の仕組み -->
-  <section class="safety" id="safety-sec" aria-label="安全の仕組み">
-    <h2 class="sec-title">🛡️ 安全の仕組み <a class="detail-link" href="/safety/">詳細ページ →</a></h2>
-    <p class="safety-lead">Bot を止めないために、接続の制限・自動復旧・監視・バックアップの4つの層で守っています。</p>
-    <div class="safety-grid">
+    <section class="section" aria-label="Webサービスの状況">
+      <h2 class="section-title">🌐 Webサービス <a class="more-link" href="/web/">詳細ページ →</a></h2>
+      <p class="web-lead">Vercelで公開しているWebサービス24サイトの応答状況です（サーバーステータスのページ自身と、まぶ鯖公式サイトは除いています）。計測: <span id="webCheckedAt">-</span> 時点</p>
+      <div id="webGroups"></div>
+    </section>
+
+    <section class="section" aria-label="安全の仕組み">
+      <h2 class="section-title">🛡️ 安全の仕組み <a class="more-link" href="/safety/">詳細ページ →</a></h2>
+      <p class="safety-lead">Bot を止めないために、接続の制限・自動復旧・監視・バックアップの4つの層で守っています。</p>
+      <div class="safety-grid">
       <article class="safety-card">
         <h3>🔒 接続の制限</h3>
         <ul>
@@ -108,31 +109,26 @@ try {
           <li>2026年11月20日には、実際に3台すべてのサーバーを再構築して復旧しました</li>
         </ul>
       </article>
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <p class="fetch-error" id="fetchError" hidden>状況データを取得できませんでした。時間をおいて再読み込みしてください。</p>
+    <section class="section" aria-label="このページについて">
+      <h2 class="section-title">このページについて <a class="more-link" href="/about/">詳細ページ →</a></h2>
+      <div class="prose">
+        <p>Bot を動かしているサーバー3台（minase / mabu / yanagi）の状態と、Vercel で公開している Web サービスの応答状況をまとめた公開ページです。障害やメンテナンスの際は、まずここで状況を確認できます。</p>
+        <p>コミュニティ「まぶ鯖」の公式サイトは <a href="https://mabusaba.vercel.app">mabusaba.vercel.app</a> です。</p>
+      </div>
+    </section>
 
-  <!-- ℹ️ このページについて -->
-  <section class="about">
-    <h2 class="sec-title">このページについて <a class="detail-link" href="/about/">詳細ページ →</a></h2>
-    <p>Bot を動かしているサーバー3台（minase / mabu / yanagi）の状態と、Vercel で公開している Web サービスの応答状況をまとめた公開ページです。障害やメンテナンスの際は、まずここで状況を確認できます。</p>
-    <p>コミュニティ「まぶ鯖」の公式サイトは <a href="https://mabusaba.vercel.app">mabusaba.vercel.app</a> です。</p>
-  </section>
-</main>
+    <p class="fetch-error" id="fetchError" hidden>状況データを取得できませんでした。時間をおいて再読み込みしてください。</p>
+  </main>
+</div>
 
-<footer class="site-footer wrap">
+<footer class="site-footer container">
   <p>サーバーステータス / まぶ鯖 Bot群の稼働状況</p>
 </footer>
-
-<script src="status-core.js"></script>
-<script src="app.js"></script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
-  });
-}
-</script>
+<script src="/status-core.js"></script>
+<script src="/common.js"></script>
+<script src="/app.js"></script>
 </body>
 </html>

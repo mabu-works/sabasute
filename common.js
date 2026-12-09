@@ -1,0 +1,143 @@
+"use strict";
+// ============================================================
+// サーバーステータス — 全ページ共通の土台
+// 役割: テーマ切り替え、status.json の取得、複数ページで使う
+//       描画部品（Botピル / メトリクス / 使用率バー / バッジ）。
+// 表示変換の純粋ロジックは status-core.js、本ファイルは DOM と
+// 通信だけを扱う。ページ固有の描画は各ページのスクリプトにある。
+// ============================================================
+
+// ---------- DOM ヘルパー ----------
+// text は textContent で入れるため、呼び出し側でエスケープ不要。
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function clear(node) {
+  if (node) node.textContent = "";
+  return node;
+}
+
+// ---------- テーマ ----------
+// ダーク既定＋ライト切替。選択は localStorage の "sabasute-theme" に保存し、
+// 各ページ先頭の初期化スクリプトが描画前に data-theme へ反映する。
+function initTheme() {
+  var root = document.documentElement;
+  function apply(theme) {
+    root.setAttribute("data-theme", theme);
+    var btn = document.getElementById("themeToggle");
+    if (btn) {
+      btn.textContent = theme === "light" ? "☀️" : "🌙";
+      btn.setAttribute("aria-label", theme === "light" ? "ダークテーマに切り替え" : "ライトテーマに切り替え");
+    }
+  }
+  var current = root.getAttribute("data-theme");
+  if (current !== "light" && current !== "dark") {
+    try { current = localStorage.getItem("sabasute-theme"); } catch (e) { current = null; }
+  }
+  apply(current === "light" ? "light" : "dark");
+  var btn = document.getElementById("themeToggle");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      apply(next);
+      try { localStorage.setItem("sabasute-theme", next); } catch (e) { /* 保存できなくても切り替え自体は有効 */ }
+    });
+  }
+}
+
+// ---------- データ取得 ----------
+// status.json（手動で更新する運用データ）をキャッシュなしで取得する。
+async function loadStatus() {
+  var res = await fetch("/status.json", { cache: "no-store" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+
+// 5分ごとの自動再取得つきで描画関数を回す。失敗時は #fetchError を出す。
+function startAutoRefresh(render) {
+  async function tick() {
+    try {
+      var data = await loadStatus();
+      var err = document.getElementById("fetchError");
+      if (err) err.hidden = true;
+      render(data);
+    } catch (e) {
+      console.error(e);
+      var err2 = document.getElementById("fetchError");
+      if (err2) err2.hidden = false;
+    }
+  }
+  tick();
+  setInterval(tick, 5 * 60 * 1000);
+}
+
+// ---------- 描画部品 ----------
+function statusBadge(status) {
+  var meta = statusMeta(status);
+  return el("span", "badge badge-" + (status || "unknown"), meta.label);
+}
+
+function botPill(bot) {
+  var meta = statusMeta(bot.status);
+  var pill = el("span", "bot-pill");
+  pill.appendChild(el("span", "dot dot-small " + meta.dot));
+  pill.appendChild(el("span", "bot-name", bot.name));
+  pill.appendChild(el("span", "bot-status", meta.label));
+  return pill;
+}
+
+function botList(bots) {
+  var list = el("div", "bot-list");
+  (bots || []).forEach(function (bot) { list.appendChild(botPill(bot)); });
+  return list;
+}
+
+// 使用率バー（CPU / メモリ / ディスク）。算出は status-core.js の usageSummary。
+function usageGrid(metrics) {
+  var items = usageSummary(metrics);
+  if (!items.length) return null;
+  var grid = el("div", "usage-grid");
+  items.forEach(function (u) {
+    var item = el("div", "usage-item");
+    var head = el("div", "usage-head");
+    head.appendChild(el("span", "usage-label", u.label));
+    head.appendChild(el("span", "usage-value", u.percent + "%"));
+    item.appendChild(head);
+    var track = el("div", "usage-track");
+    track.setAttribute("role", "img");
+    track.setAttribute("aria-label", u.label + " 使用率 " + u.percent + "%");
+    var fill = el("div", "usage-fill" + (u.level !== "ok" ? " is-" + u.level : ""));
+    fill.style.width = u.percent + "%";
+    track.appendChild(fill);
+    item.appendChild(track);
+    grid.appendChild(item);
+  });
+  return grid;
+}
+
+// メトリクス表。行の合成は status-core.js の buildMetricRows。
+function metricGrid(metrics) {
+  var rows = buildMetricRows(metrics);
+  if (!rows.length) return null;
+  var grid = el("div", "metric-grid");
+  rows.forEach(function (pair) {
+    var cell = el("div", "metric");
+    cell.appendChild(el("span", "metric-label", pair[0]));
+    cell.appendChild(el("span", "metric-value", pair[1]));
+    grid.appendChild(cell);
+  });
+  return grid;
+}
+
+// サービスワーカー登録（全ページ共通）
+function registerServiceWorker() {
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
+}

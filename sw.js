@@ -1,6 +1,6 @@
 // 🖥️ サーバーステータス service worker：殻（HTML/CSS/JS/アイコン）だけをキャッシュする
 // 🌐 status.json は常にネットワークから取りに行く（古い状況を見せないため）
-const CACHE = "sabasute-v5";
+const CACHE = "sabasute-v6";
 const CORE = [
   "/",
   "/index.html",
@@ -8,7 +8,7 @@ const CORE = [
   "/status-core.js",
   "/app.js",
   "/server.js",
-  "/theme.js",
+  "/common.js",
   "/web.js",
   "/web/",
   "/safety/",
