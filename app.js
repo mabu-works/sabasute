@@ -89,6 +89,28 @@ function serverCard(server) {
   card.appendChild(el("p", "server-role", server.role || ""));
   if (server.note) card.appendChild(el("p", "server-note", server.note));
 
+  // 📊 使用率バー（CPU / メモリ / ディスク）
+  if (server.metrics && typeof usageSummary === "function") {
+    var usage = usageSummary(server.metrics);
+    if (usage.length) {
+      var usageBox = el("div", "usage");
+      usage.forEach(function (u) {
+        var itemBox = el("div", "usage-item");
+        var headRow = el("div", "usage-head");
+        headRow.appendChild(el("span", "usage-label", u.label));
+        headRow.appendChild(el("span", "usage-value", u.percent + "%"));
+        itemBox.appendChild(headRow);
+        var track = el("div", "usage-track");
+        var fill = el("div", "usage-fill" + (u.level !== "ok" ? " is-" + u.level : ""));
+        fill.style.width = u.percent + "%";
+        track.appendChild(fill);
+        itemBox.appendChild(track);
+        usageBox.appendChild(itemBox);
+      });
+      card.appendChild(usageBox);
+    }
+  }
+
   if (server.metrics) {
     var rows = buildMetricRows(server.metrics);
     if (rows.length) {

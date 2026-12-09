@@ -86,6 +86,28 @@ function metricLogSize(m) {
 }
 
 // 📋 サーバーのメトリクスを表示行の配列にする（値のある項目だけ、表示順は固定）
+// 📊 使用率バー（CPU / メモリ / ディスク）の元データを作る
+// percent は 0〜100 に丸め、小数1桁。値が無い項目は省く。
+// level: 80以上=down / 60以上=warn / それ未満=ok
+function usageSummary(m) {
+  if (!m || typeof m !== "object") return [];
+  function item(label, percent) {
+    if (typeof percent !== "number" || !isFinite(percent)) return null;
+    var p = Math.round(Math.min(100, Math.max(0, percent)) * 10) / 10;
+    return { label: label, percent: p, level: p >= 80 ? "down" : p >= 60 ? "warn" : "ok" };
+  }
+  var out = [];
+  var cpu = item("CPU", m.cpuPercent);
+  if (cpu) out.push(cpu);
+  if (typeof m.memoryUsedMb === "number" && typeof m.memoryTotalMb === "number" && m.memoryTotalMb > 0) {
+    var mem = item("メモリ", (m.memoryUsedMb / m.memoryTotalMb) * 100);
+    if (mem) out.push(mem);
+  }
+  var disk = item("ディスク", m.diskPercent);
+  if (disk) out.push(disk);
+  return out;
+}
+
 function buildMetricRows(m) {
   if (!m) return [];
   var candidates = [
@@ -237,6 +259,7 @@ if (typeof module !== "undefined" && module.exports) {
     formatDateTime: formatDateTime,
     formatPing: formatPing,
     buildMetricRows: buildMetricRows,
+    usageSummary: usageSummary,
     siteLineText: siteLineText,
     summarizeServers: summarizeServers,
     summarizeWeb: summarizeWeb,

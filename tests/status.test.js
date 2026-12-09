@@ -256,3 +256,14 @@ test("セクションページ: web / safety / about の <slug>/index.html が�
   assert.ok(fs.existsSync(path.join(ROOT, "theme.js")), "theme.js がある");
   assert.ok(fs.existsSync(path.join(ROOT, "web.js")), "web.js がある");
 });
+
+test("usageSummary: CPU・メモリ・ディスクの使用率とレベルを返す", () => {
+  const u = core.usageSummary({ cpuPercent: 2.7, memoryUsedMb: 669, memoryTotalMb: 960, diskPercent: 56 });
+  assert.deepEqual(u.map((x) => x.label), ["CPU", "メモリ", "ディスク"]);
+  assert.equal(u[0].percent, 2.7);
+  assert.equal(u[1].percent, 69.7);
+  assert.equal(u[1].level, "warn");
+  assert.equal(u[2].level, "ok");
+  assert.deepEqual(core.usageSummary(null), []);
+  assert.deepEqual(core.usageSummary({ diskPercent: 85 })[0].level, "down");
+});
