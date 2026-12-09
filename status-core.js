@@ -129,7 +129,7 @@ function buildMetricRows(m) {
 // 🌐 公式サイト行の表示文字列（site が無ければ null）
 function siteLineText(site) {
   if (!site) return null;
-  var text = "🌐 " + (site.name || "公式サイト") + ": " + statusMeta(site.status).label;
+  var text = (site.name || "公式サイト") + ": " + statusMeta(site.status).label;
   var hasMs = typeof site.responseMs === "number";
   var hasUptime = typeof site.uptime24hPercent === "number";
   if (hasMs) text += "（応答 " + site.responseMs + "ms";

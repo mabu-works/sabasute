@@ -33,14 +33,14 @@ try {
         <li><a href="/about/">このページについて</a></li>
       </ul>
     </nav>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </div>
 </header>
 
 <div class="container">
   <header class="page-header">
     <p class="eyebrow">SAFETY</p>
-    <h1 class="page-title">🛡️ 安全の仕組み</h1>
+    <h1 class="page-title">安全の仕組み</h1>
     <p class="lead">Bot が止まる原因は、大きく分けて「入れないはずのものが入る」「プロセスが落ちる」「落ちたことに気づけない」「戻す手段がない」の4つです。このページでは、その一つひとつに対して何をしているかを、4つの層に分けて紹介します。</p>
   </header>
 
@@ -50,7 +50,7 @@ try {
       <section class="layer" aria-labelledby="layer-access">
         <div class="layer-head">
           <span class="layer-num" aria-hidden="true">1</span>
-          <h2 id="layer-access">🔒 接続の制限</h2>
+          <h2 id="layer-access">接続の制限</h2>
           <span class="layer-tag">入れる人を、最初から絞る</span>
         </div>
         <p class="layer-lead">サーバーへの入口そのものを狭くしています。外から直接たどり着ける経路をなくし、許可された経路と鍵を持つ人だけが入れる構成です。</p>
@@ -77,7 +77,7 @@ try {
       <section class="layer" aria-labelledby="layer-recovery">
         <div class="layer-head">
           <span class="layer-num" aria-hidden="true">2</span>
-          <h2 id="layer-recovery">🔁 自動復旧</h2>
+          <h2 id="layer-recovery">自動復旧</h2>
           <span class="layer-tag">落ちたら、人が見る前に戻す</span>
         </div>
         <p class="layer-lead">プロセスが止まること自体は避けられません。そこで、止まったら自動で立て直す仕組みをサーバーの内側に置いています。</p>
@@ -104,7 +104,7 @@ try {
       <section class="layer" aria-labelledby="layer-monitoring">
         <div class="layer-head">
           <span class="layer-num" aria-hidden="true">3</span>
-          <h2 id="layer-monitoring">👀 監視</h2>
+          <h2 id="layer-monitoring">監視</h2>
           <span class="layer-tag">異常は、外側からも見つける</span>
         </div>
         <p class="layer-lead">自動復旧でも戻らない異常は、サーバーの外側からの確認で拾います。このステータスページも、その確認結果の一部を公開しているものです。</p>
@@ -131,7 +131,7 @@ try {
       <section class="layer" aria-labelledby="layer-backup">
         <div class="layer-head">
           <span class="layer-num" aria-hidden="true">4</span>
-          <h2 id="layer-backup">💾 バックアップと復旧</h2>
+          <h2 id="layer-backup">バックアップと復旧</h2>
           <span class="layer-tag">失われても、同じ形に戻せる</span>
         </div>
         <p class="layer-lead">最悪の場合は、サーバーそのものを失うことです。データと手順をサーバーの外に残しておき、同じ構成で作り直せる状態を保っています。</p>

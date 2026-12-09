@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 3.0.1 |
+| バージョン | 3.0.2 |
 | 状態 | 公開中 |
 | 稼働先 | [sabasute.vercel.app](https://sabasute.vercel.app)（Vercel） |
 | 実装 | 静的 Web サイト（HTML / CSS / JavaScript、api/ で Web サービスの応答状況を自動収集） |

@@ -27,7 +27,7 @@ function renderWeb(items, checkedAt) {
   var webLine = document.getElementById("webLine");
   if (webLine) {
     if (summary) {
-      webLine.textContent = "🌐 Webサービス: " + summary.online + " / " + summary.total + " サイト応答あり";
+      webLine.textContent = "Webサービス: " + summary.online + " / " + summary.total + " サイト応答あり";
       webLine.hidden = false;
     } else {
       webLine.hidden = true;

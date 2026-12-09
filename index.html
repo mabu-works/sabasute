@@ -34,7 +34,7 @@ try {
       <li><a href="/about/">このページについて</a></li>
       </ul>
     </nav>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </div>
 </header>
 
@@ -60,22 +60,22 @@ try {
     </section>
 
     <section class="section" aria-label="サーバーの状況">
-      <h2 class="section-title">🖥️ サーバー</h2>
+      <h2 class="section-title">サーバー</h2>
       <div class="server-list" id="serverList"></div>
     </section>
 
     <section class="section" aria-label="Webサービスの状況">
-      <h2 class="section-title">🌐 Webサービス <a class="more-link" href="/web/">詳細ページ →</a></h2>
+      <h2 class="section-title">Webサービス <a class="more-link" href="/web/">詳細ページ →</a></h2>
       <p class="web-lead">Vercelで公開しているWebサービス24サイトの応答状況です（サーバーステータスのページ自身と、まぶ鯖公式サイトは除いています）。計測: <span id="webCheckedAt">-</span> 時点</p>
       <div id="webGroups"></div>
     </section>
 
     <section class="section" aria-label="安全の仕組み">
-      <h2 class="section-title">🛡️ 安全の仕組み <a class="more-link" href="/safety/">詳細ページ →</a></h2>
+      <h2 class="section-title">安全の仕組み <a class="more-link" href="/safety/">詳細ページ →</a></h2>
       <p class="safety-lead">Bot を止めないために、接続の制限・自動復旧・監視・バックアップの4つの層で守っています。</p>
       <div class="safety-grid">
       <article class="safety-card">
-        <h3>🔒 接続の制限</h3>
+        <h3>接続の制限</h3>
         <ul>
           <li>サーバーへの接続は、暗号化された専用ネットワーク（Tailscale）経由だけに限定しています</li>
           <li>公開インターネットからの SSH 接続は遮断しています</li>
@@ -84,7 +84,7 @@ try {
         </ul>
       </article>
       <article class="safety-card">
-        <h3>🔁 自動復旧</h3>
+        <h3>自動復旧</h3>
         <ul>
           <li>サーバー内の見守り役（server-guard）が5分ごとにプロセスを確認し、止まっていたら自動で再起動します</li>
           <li>Bot 自身にも接続の見張りがあり、Discord から切れたら自動で立て直します</li>
@@ -93,7 +93,7 @@ try {
         </ul>
       </article>
       <article class="safety-card">
-        <h3>👀 監視</h3>
+        <h3>監視</h3>
         <ul>
           <li>10分ごとに外側から全サーバーの状態を確認し、結果を運用側へ自動で知らせています</li>
           <li>30分ごとの詳細チェックでは、ディスク・メモリ・プロセス・応答時間（Ping）などを確認します</li>
@@ -102,7 +102,7 @@ try {
         </ul>
       </article>
       <article class="safety-card">
-        <h3>💾 バックアップと復旧</h3>
+        <h3>バックアップと復旧</h3>
         <ul>
           <li>Bot のデータと復旧手順は、サーバーの外にもバックアップしています</li>
           <li>サーバーが失われても、同じ構成で再構築できる手順を整えています</li>

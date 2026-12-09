@@ -562,3 +562,5 @@ main { display: block; }
 }
 .flow-steps strong { display: block; margin-bottom: 2px; }
 .flow-steps span { color: var(--text-muted); font-size: 0.9rem; }
+
+.theme-toggle svg { width: 18px; height: 18px; display: block; margin: auto; }

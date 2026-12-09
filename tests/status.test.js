@@ -115,16 +115,16 @@ test("buildMetricRows: null や空オブジェクトは空配列", () => {
 test("siteLineText: 応答時間と稼働率の両方がある場合", () => {
   assert.equal(
     core.siteLineText({ name: "まぶ鯖公式サイト", status: "online", responseMs: 1235, uptime24hPercent: 100 }),
-    "🌐 まぶ鯖公式サイト: 稼働中（応答 1235ms · 24時間稼働率 100%）"
+    "まぶ鯖公式サイト: 稼働中（応答 1235ms · 24時間稼働率 100%）"
   );
 });
 
 test("siteLineText: 稼働率だけの場合・どちらも無い場合・site自体が無い場合", () => {
   assert.equal(
     core.siteLineText({ name: "公式", status: "down", uptime24hPercent: 98 }),
-    "🌐 公式: 停止中（24時間稼働率 98%）"
+    "公式: 停止中（24時間稼働率 98%）"
   );
-  assert.equal(core.siteLineText({ status: "online" }), "🌐 公式サイト: 稼働中");
+  assert.equal(core.siteLineText({ status: "online" }), "公式サイト: 稼働中");
   assert.equal(core.siteLineText(null), null);
   assert.equal(core.siteLineText(undefined), null);
 });
