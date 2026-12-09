@@ -66,7 +66,7 @@ try {
 
     <section class="section" aria-label="Webサービスの状況">
       <h2 class="section-title">Webサービス <a class="more-link" href="/web/">詳細ページ →</a></h2>
-      <p class="web-lead">Vercelで公開しているWebサービス24サイトの応答状況です（サーバーステータスのページ自身と、まぶ鯖公式サイトは除いています）。計測: <span id="webCheckedAt">-</span> 時点</p>
+      <p class="web-lead">Vercelで公開しているWebサービス24サイトの応答状況です。このページ自身とまぶ鯖公式サイトは対象外です。計測: <span id="webCheckedAt">-</span> 時点</p>
       <div id="webGroups"></div>
     </section>
 
@@ -76,38 +76,19 @@ try {
       <div class="safety-grid">
       <article class="safety-card">
         <h3>接続の制限</h3>
-        <ul>
-          <li>サーバーへの接続は、暗号化された専用ネットワーク（Tailscale）経由だけに限定しています</li>
-          <li>公開インターネットからの SSH 接続は遮断しています</li>
-          <li>ログインは鍵認証のみで、パスワードでは入れません</li>
-          <li>クラウド側のファイアウォールでも、専用ネットワーク用の通信だけを許可しています</li>
-        </ul>
+        <p>サーバーへの接続は、暗号化された専用ネットワーク（Tailscale）経由だけ。公開インターネットからの SSH は遮断し、ログインは鍵認証のみです。</p>
       </article>
       <article class="safety-card">
         <h3>自動復旧</h3>
-        <ul>
-          <li>サーバー内の見守り役（server-guard）が5分ごとにプロセスを確認し、止まっていたら自動で再起動します</li>
-          <li>Bot 自身にも接続の見張りがあり、Discord から切れたら自動で立て直します</li>
-          <li>大きくなりすぎたログは自動で切り詰め、ディスクを圧迫しません</li>
-          <li>サーバーが再起動しても、Bot は自動で起動します</li>
-        </ul>
+        <p>サーバー内の見守り役（server-guard）が5分ごとに確認し、止まっていたら自動で再起動。サーバー再起動後の自動起動や、ログの自動切り詰めもあります。</p>
       </article>
       <article class="safety-card">
         <h3>監視</h3>
-        <ul>
-          <li>10分ごとに外側から全サーバーの状態を確認し、結果を運用側へ自動で知らせています</li>
-          <li>30分ごとの詳細チェックでは、ディスク・メモリ・プロセス・応答時間（Ping）などを確認します</li>
-          <li>異常があれば、運用側の Discord と Slack にすぐ通知されます</li>
-          <li>このページも、確認した状況の一部を公開しているものです</li>
-        </ul>
+        <p>10分ごとの外側チェックと30分ごとの詳細チェックで確認し、異常があれば運用側の Discord と Slack にすぐ通知します。</p>
       </article>
       <article class="safety-card">
         <h3>バックアップと復旧</h3>
-        <ul>
-          <li>Bot のデータと復旧手順は、サーバーの外にもバックアップしています</li>
-          <li>サーバーが失われても、同じ構成で再構築できる手順を整えています</li>
-          <li>2026年11月20日には、実際に3台すべてのサーバーを再構築して復旧しました</li>
-        </ul>
+        <p>Bot のデータと復旧手順はサーバーの外にもバックアップ。2026年11月20日には、実際に3台すべてを再構築して復旧しました。</p>
       </article>
       </div>
     </section>
@@ -115,7 +96,7 @@ try {
     <section class="section" aria-label="このページについて">
       <h2 class="section-title">このページについて <a class="more-link" href="/about/">詳細ページ →</a></h2>
       <div class="prose">
-        <p>Bot を動かしているサーバー3台（minase / mabu / yanagi）の状態と、Vercel で公開している Web サービスの応答状況をまとめた公開ページです。障害やメンテナンスの際は、まずここで状況を確認できます。</p>
+        <p>サーバー3台（minase / mabu / yanagi）と Web サービスの状況をまとめた公開ページです。障害やメンテナンスの際は、まずここで確認できます。</p>
         <p>コミュニティ「まぶ鯖」の公式サイトは <a href="https://mabusaba.vercel.app">mabusaba.vercel.app</a> です。</p>
       </div>
     </section>

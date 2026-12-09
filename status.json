@@ -3,13 +3,13 @@
   "overall": {
     "status": "online",
     "label": "稼働中",
-    "message": "3台すべてのサーバーとBotが稼働中です。"
+    "message": "3台すべてのサーバーと Bot・サービスが稼働中です。"
   },
   "servers": [
     {
       "id": "minase",
       "name": "minase",
-      "role": "水無瀬組＆ServerNotice＆lolbot＆ツール系＆まぶ鯖系の一部",
+      "role": "水無瀬組・ツール系・まぶ鯖系の一部",
       "status": "online",
       "note": "まぶ鯖系の4Bot（ゲーム／みまもり／おてつだい／Quote）は現在こちらで稼働中",
       "bots": [
@@ -95,9 +95,9 @@
     {
       "id": "mabu",
       "name": "mabu",
-      "role": "まぶ鯖系＆Aegis＆Trasyiハブ",
+      "role": "まぶ鯖系・Aegis・Trasyiハブ",
       "status": "online",
-      "note": "メモリは4GBへ増強済み（2026-12-08）。ディスク使用率は旧版バックアップの蓄積で上昇中",
+      "note": "メモリ4GBに増強済み（2026-12-08）。ディスク使用率56%（旧版バックアップの蓄積分を含む）",
       "bots": [
         {
           "name": "まぶさば (mabubot)",
